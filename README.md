@@ -19,6 +19,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `content.js`, `syl1-3.js`: lessons, cards, multiple-choice questions, plan dates
 - `write.js`, `mixed.js`: written questions. `exam.js`: mock exams
 - `words.js`: terms and exam phrases
+- `marker.js`: prompt and checks for marking written answers with Claude (works only inside claude.ai)
 - `group.js`, `grouppl.js`: consolidation trainers
 - `index.html`: styles and screens
 - `standalone/`: accounts (`account.src.js`), database rules, build
