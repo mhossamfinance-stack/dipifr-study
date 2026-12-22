@@ -1,7 +1,7 @@
 // Cartoon drawings (inline SVG) and data for the games
-const INK='#2b2350';
+const INK='#15262b';
 // Owl: mood is 'ok', 'happy' or 'sad'
-const owl=(m='ok',cls='')=>`<svg class="art ${cls}" viewBox="0 0 160 180" aria-hidden="true"><ellipse cx="80" cy="172" rx="46" ry="7" fill="#2b2350" opacity=".15"/>
+const owl=(m='ok',cls='')=>`<svg class="art ${cls}" viewBox="0 0 160 180" aria-hidden="true"><ellipse cx="80" cy="172" rx="46" ry="7" fill="#15262b" opacity=".15"/>
 <path d="M34 60 28 22 58 38Q80 30 102 38L132 22 126 60Z" fill="#7a5bd0"/><path d="M80 32C38 32 26 66 26 104c0 40 22 64 54 64s54-24 54-64c0-38-12-72-54-72Z" fill="#8f70e6"/><path d="M80 90c-24 0-34 18-34 38 0 24 14 36 34 36s34-12 34-36c0-20-10-38-34-38Z" fill="#fff1d6"/>
 <path d="M27 100C8 ${m==='happy'?'84 2 62 8 52c12 8 22 20 24 34':'112 8 138 22 150c10-8 14-22 12-38'}Z" fill="#7a5bd0"/><path d="M133 100c19 ${m==='happy'?'-16 25-38 19-48-12 8-22 20-24 34':'12 19 38 5 50-10-8-14-22-12-38'}Z" fill="#7a5bd0"/>
 <circle cx="58" cy="74" r="22" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="102" cy="74" r="22" fill="#fff" stroke="${INK}" stroke-width="5"/>

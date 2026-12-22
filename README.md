@@ -12,18 +12,27 @@ Independent study material, not affiliated with ACCA.
    - Authentication: enable "Email/Password" and "Google". Under Settings, Authorized domains, add the site's domain (`<user>.github.io`).
    - Firestore Database: create it in production mode, then paste `standalone/firestore.rules` under Rules and publish.
 
-Until `standalone/config.js` is filled in, the site works without accounts and keeps progress on the device.
+Until `standalone/config.js` is filled in, the site works without accounts and keeps progress on the device. Progress moves between devices with the code on the account page.
+
+## Phone app and marking
+
+- The built site can be installed on a phone and works offline (`standalone/app.js`, `sw.js`, `manifest.webmanifest`). It fetches the newest version each time it is opened online.
+- Marking and translation use the learner's own Claude API key, typed on the account page and kept in that browser only (`standalone/ai.js`). Never commit a key: the build stops if it finds one.
+- The same files also run as a claude.ai artifact, where marking uses the viewer's Claude account. Keep both copies in step.
 
 ## Files
 
 - `content.js`, `syl1-3.js`: lessons, cards, multiple-choice questions, plan dates
 - `write.js`, `mixed.js`: written questions. `exam.js`, `exam2.js`: mock exams
 - `words.js`: terms and exam phrases
-- `marker.js`: prompt and checks for marking written answers with Claude (works only inside claude.ai)
+- `marker.js`: prompts and checks for marking written answers with Claude
+- `para.js`, `para2-3.js`: short written cases. `cases.js`: case-style multiple choice. `drill.js`: problems with new numbers each time
+- `begin.js`, `begin2.js`: first-read walkthroughs. `mixup.js`: easily confused pairs. `road.js`: stages to 100%
+- `tr.js`: Arabic terms and translation. `cat.js`: IFRS 18 categories
 - `journal.js`: journal entry trainer
 - `coach.js`: expected score and daily session. `live.js`: touch, keyboard and small effects
 - `group.js`, `grouppl.js`: consolidation trainers
 - `index.html`: styles and screens
-- `standalone/`: accounts (`account.src.js`), database rules, build
+- `standalone/`: accounts (`account.src.js`), database rules, phone app, marking key, build
 
 Check content with `node check.js`. Build with `sh standalone/build.sh`.

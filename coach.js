@@ -23,6 +23,8 @@ const known=c.started.filter(t=>S.done[t]?.v||strength(S,t,qs)>=.2),rank=[...c.s
 const read=[...c.soon,...rank].filter((t,i,l)=>!S.done[t]?.v&&l.indexOf(t)===i);if(read[0]&&left>=15)add({k:'r',o:read[0],m:15});
 const lastW=Math.max(0,...PRACTICE.filter(p=>S.essays[p.id]?.score!=null).map(p=>S.essays[p.id].t||0));
 if(now-lastW>1.5*DAYMS){const l=PRACTICE.filter(p=>{const e=S.essays[p.id],m=Math.round(marksOf(p)*1.95);return m<=left&&m<=c.min*.85&&p.t.every(t=>known.includes(t))&&!(e?.score!=null&&(e.score/marksOf(p)>=.8||now-e.t<14*DAYMS))}).map(p=>[p,p.t.reduce((a,t)=>a+need(S,t,qs),0)/p.t.length-(S.essays[p.id]?.score!=null?.3:0)]).sort((a,b)=>b[1]-a[1]);if(l[0])add({k:'p',o:l[0][0].id,m:Math.round(marksOf(l[0][0])*1.95)})}
+if(!out.some(x=>x.k==='p')&&left>=10){const v=p=>S.essays[p.id]?.score!=null?Number(S.essays[p.id].score):-1,a=PARAS.filter(p=>known.includes(p.t[0])&&v(p)<3&&!(v(p)>=0&&now-S.essays[p.id].t<3*DAYMS)).sort((a,b)=>v(a)-v(b))[0];if(a)add({k:'a',o:a.id,m:10})}
+if(left>=16){const n=x=>S.set['calc-'+x.id]?.v,a=DRILLS.filter(x=>known.includes(x.t)&&!(n(x)?.ok&&now-S.set['calc-'+x.id].t<14*DAYMS)).sort((a,b)=>(n(a)?.n||0)-(n(b)?.n||0))[0];if(a)add({k:'n',o:a.id,m:5})}
 const list=(k,ids,max,each,o)=>{const n=Math.min(ids.length,max,Math.floor(left/each));if(n<1||left<3)return;const l=ids.slice(0,n);if(k==='q')l.forEach(i=>seen.add(i));add({k,ids:l,m:Math.max(1,Math.round(n*each)),...(o?{o}:{})})};
 list('c',c.due,20,.4);list('q',qs.filter(q=>S.quiz[q.id]&&!S.quiz[q.id].ok).map(q=>q.id),8,1.2);list('v',c.words,12,.4);
 const lv=['grp-1','grp-2','grp-3','grp-pl1','grp-pl2','grp-pl3'],lastG=Math.max(0,...lv.map(k=>S.set[k]?.t||0));if(c.started.includes('ifrs10')&&left>=20&&now-lastG>4*DAYMS)add({k:'g',m:20});
@@ -30,4 +32,4 @@ const more=read.filter(t=>t!==out[0]?.o)[0];if(more&&left>=25)add({k:'r',o:more,
 for(const t of rank){if(left<5||out.length>=6)break;const l=qs.filter(q=>q.t.id===t&&!seen.has(q.id)&&(!S.quiz[q.id]||S.quiz[q.id].ok&&now-(S.quiz[q.id].s||S.quiz[q.id].t)>=7*DAYMS&&!(S.quiz[q.id].t-S.quiz[q.id].s>=7*DAYMS)));list('q',l.map(q=>q.id),8,1.2,t)}
 return out}
 // Has everything in this step been done since the session began?
-const stepDone=(S,x,t0)=>{const f=(g,i)=>(S[g][i]?.t||0)>=t0;return x.k==='r'?!!S.done[x.o]?.v:x.k==='p'?S.essays[x.o]?.score!=null&&f('essays',x.o):x.k==='q'?x.ids.every(i=>f('quiz',i)):x.k==='g'?['grp-1','grp-2','grp-3','grp-pl1','grp-pl2','grp-pl3'].some(k=>f('set',k)):x.ids.every(i=>f('cards',i))};
+const stepDone=(S,x,t0)=>{const f=(g,i)=>(S[g][i]?.t||0)>=t0;return x.k==='r'?!!S.done[x.o]?.v:x.k==='p'||x.k==='a'?S.essays[x.o]?.score!=null&&f('essays',x.o):x.k==='q'?x.ids.every(i=>f('quiz',i)):x.k==='n'?f('set','calc-'+x.o):x.k==='g'?['grp-1','grp-2','grp-3','grp-pl1','grp-pl2','grp-pl3'].some(k=>f('set',k)):x.ids.every(i=>f('cards',i))};
