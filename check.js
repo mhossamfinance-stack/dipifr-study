@@ -1,5 +1,5 @@
 // Content checks. Run: node check.js (exits 1 if anything is wrong).
-const fs=require('fs');eval(['content','exam','exam2','fun','syl1','syl2','syl3','write','mixed','words','marker','group','grouppl'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+`
+const fs=require('fs');eval(['content','exam','exam2','fun','syl1','syl2','syl3','write','mixed','words','marker','coach','group','grouppl'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+`
 const bad=[],ids=new Set(TOPICS.map(t=>t.id)),stems=new Set();
 for(const q of [...TOPICS.flatMap(t=>t.qs),...SYL.flatMap(o=>o.q)]){if(q.length<6||new Set(q.slice(1,5)).size<4||q.slice(0,6).some(x=>!x))bad.push('question: '+q[0]);if(stems.has(q[0]))bad.push('repeated question: '+q[0]);stems.add(q[0])}
 for(const o of SYL)if(!ids.has(o.t))bad.push('outcome without topic: '+o.c);

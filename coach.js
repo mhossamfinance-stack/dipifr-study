@@ -1,0 +1,33 @@
+// Expected exam score and the daily session. Pure functions: they read the saved progress and return data.
+const EXAM_WEIGHT={ifrs3:1.6,ifrs10:1.6,ias28:1.3,ifrs15:1.3,ifrs16:1.3,ifrs9:1.3,ias12:1.3,ias36:1.3,ias16:1.2,ias37:1.2,ifrs5:1.2,ethics:1.2};
+const GROUP_T=['ifrs3','ifrs10','ias28','ias27'],QKIND={1:'القوائم المجمعة',2:'معاملات وأخلاقيات',3:'معيار بعمق',4:'ردود على استفسارات'};
+const marksOf=q=>q.pts.reduce((a,x)=>a+x[0],0);
+// Which exam questions a practice question is evidence for
+const qOf=p=>p.t.some(t=>GROUP_T.includes(t))?[1]:p.mix?[2]:[3,4];
+// Only written marks count. Recent work counts more (half after 45 days), and a full paper more than a short question.
+function estimate(S,now=Date.now()){const ev={1:[],2:[],3:[],4:[]},add=(k,share,w,t)=>{if(Number.isFinite(share))ev[k].push([Math.min(1,Math.max(0,share)),w*Math.pow(.5,Math.max(0,now-(t||now))/(45*864e5)),w])};
+for(const p of PRACTICE){const e=S.essays[p.id],m=marksOf(p);if(e?.score!=null)qOf(p).forEach(k=>add(k,Number(e.score)/m,m/25,e.t))}
+for(const x of MOCKS){const timed=S.set['mock-'+x.id]?.v?.start;for(const q of x.qs){const e=S.essays[q.id];if(e?.score!=null)add(q.q,Number(e.score)/25,timed?2:1.5,e.t)}}
+for(const s of SITTINGS)for(const k of[1,2,3,4]){const e=S.set['of-'+s[0]+'-'+k];if(e&&e.v!==''&&e.v!=null)add(k,Number(e.v)/25,2,e.t)}
+const q={};for(const k of[1,2,3,4]){const l=ev[k],w=l.reduce((a,x)=>a+x[1],0),raw=l.reduce((a,x)=>a+x[2],0);if(raw<.8||!w){q[k]={n:l.length,ok:false};continue}
+const v=25*l.reduce((a,x)=>a+x[0]*x[1],0)/w,g=Math.min(7,Math.max(2,6/Math.sqrt(w)));q[k]={n:l.length,ok:true,v,lo:Math.max(0,v-g),hi:Math.min(25,v+g)}}
+const all=[1,2,3,4].every(k=>q[k].ok),sum=f=>[1,2,3,4].reduce((a,k)=>a+(q[k][f]||0),0),v=sum('v'),g=.7*(sum('hi')-sum('lo'))/2;
+return{q,all,v,lo:Math.max(0,v-g),hi:Math.min(100,v+g)}}
+// 0 to 1: written marks matter most, then multiple-choice answers, then the lesson
+function strength(S,t,qs){const l=qs.filter(q=>q.t.id===t),mc=l.length?l.filter(q=>S.quiz[q.id]?.ok).length/l.length:0,w=PRACTICE.filter(p=>p.t.includes(t)&&S.essays[p.id]?.score!=null),read=S.done[t]?.v?.1:0;
+if(!w.length)return read+.5*mc;const m=w.reduce((a,p)=>a+marksOf(p),0);return .1*(read?1:0)+.35*mc+.55*w.reduce((a,p)=>a+Number(S.essays[p.id].score),0)/m}
+const need=(S,t,qs)=>(1-strength(S,t,qs))*(EXAM_WEIGHT[t]||1);
+// c: {S, now, min, qs, due, words, started: topic ids already taught, soon: topic ids of a lecture today or tomorrow}
+function session(c){const{S,now,qs}=c,out=[],DAYMS=864e5,seen=new Set();let left=c.min;const add=x=>{out.push(x);left-=x.m};
+const known=c.started.filter(t=>S.done[t]?.v||strength(S,t,qs)>=.2),rank=[...c.started].sort((a,b)=>need(S,b,qs)-need(S,a,qs)||c.started.indexOf(a)-c.started.indexOf(b));
+const read=[...c.soon,...rank].filter((t,i,l)=>!S.done[t]?.v&&l.indexOf(t)===i);if(read[0]&&left>=15)add({k:'r',o:read[0],m:15});
+const lastW=Math.max(0,...PRACTICE.filter(p=>S.essays[p.id]?.score!=null).map(p=>S.essays[p.id].t||0));
+if(now-lastW>1.5*DAYMS){const l=PRACTICE.filter(p=>{const e=S.essays[p.id],m=Math.round(marksOf(p)*1.95);return m<=left&&m<=c.min*.85&&p.t.every(t=>known.includes(t))&&!(e?.score!=null&&(e.score/marksOf(p)>=.8||now-e.t<14*DAYMS))}).map(p=>[p,p.t.reduce((a,t)=>a+need(S,t,qs),0)/p.t.length-(S.essays[p.id]?.score!=null?.3:0)]).sort((a,b)=>b[1]-a[1]);if(l[0])add({k:'p',o:l[0][0].id,m:Math.round(marksOf(l[0][0])*1.95)})}
+const list=(k,ids,max,each,o)=>{const n=Math.min(ids.length,max,Math.floor(left/each));if(n<1||left<3)return;const l=ids.slice(0,n);if(k==='q')l.forEach(i=>seen.add(i));add({k,ids:l,m:Math.max(1,Math.round(n*each)),...(o?{o}:{})})};
+list('c',c.due,20,.4);list('q',qs.filter(q=>S.quiz[q.id]&&!S.quiz[q.id].ok).map(q=>q.id),8,1.2);list('v',c.words,12,.4);
+const lv=['grp-1','grp-2','grp-3','grp-pl1','grp-pl2','grp-pl3'],lastG=Math.max(0,...lv.map(k=>S.set[k]?.t||0));if(c.started.includes('ifrs10')&&left>=20&&now-lastG>4*DAYMS)add({k:'g',m:20});
+const more=read.filter(t=>t!==out[0]?.o)[0];if(more&&left>=25)add({k:'r',o:more,m:15});
+for(const t of rank){if(left<5||out.length>=6)break;const l=qs.filter(q=>q.t.id===t&&!seen.has(q.id)&&(!S.quiz[q.id]||S.quiz[q.id].ok&&now-(S.quiz[q.id].s||S.quiz[q.id].t)>=7*DAYMS&&!(S.quiz[q.id].t-S.quiz[q.id].s>=7*DAYMS)));list('q',l.map(q=>q.id),8,1.2,t)}
+return out}
+// Has everything in this step been done since the session began?
+const stepDone=(S,x,t0)=>{const f=(g,i)=>(S[g][i]?.t||0)>=t0;return x.k==='r'?!!S.done[x.o]?.v:x.k==='p'?S.essays[x.o]?.score!=null&&f('essays',x.o):x.k==='q'?x.ids.every(i=>f('quiz',i)):x.k==='g'?['grp-1','grp-2','grp-3','grp-pl1','grp-pl2','grp-pl3'].some(k=>f('set',k)):x.ids.every(i=>f('cards',i))};
