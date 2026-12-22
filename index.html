@@ -96,15 +96,18 @@ const Q=Object.fromEntries(QS.map(q=>[q.id,q]));
 const KEY='dipifr-v1',GROUPS=['done','cards','quiz','days','essays','set','plan'];
 const norm=x=>Object.fromEntries(GROUPS.map(g=>[g,x&&x[g]||{}]));
 const local=k=>{try{return norm(JSON.parse(localStorage.getItem(k)))}catch{return norm()}};
-let key=KEY,S=local(KEY);
+// Several people can share one device. The first user is the main one: only their progress is synced to an account.
+const USERS='dipifr-users';let users;try{users=JSON.parse(localStorage.getItem(USERS))}catch{}if(!Array.isArray(users?.l)||!users.l.length)users={l:[{id:'main',n:''}],cur:'main'};if(!users.l.some(x=>x.id===users.cur))users.cur='main';
+const ukey=id=>id==='main'?KEY:KEY+':p:'+id,person=()=>users.l.find(x=>x.id===users.cur);
+let key=window.ACCOUNT?KEY:ukey(users.cur),S=local(key);
 const merge=(a,b)=>{const r=norm(a);b=norm(b);for(const g of GROUPS){r[g]={...r[g]};for(const k in b[g])if(!r[g][k]||(b[g][k].t||0)>(r[g][k].t||0))r[g][k]=b[g][k]}return r};
 let ref=null,busy=false,dirty=false,timer;
 const say=m=>$('#sync').textContent=m;
 async function push(){if(!ref||busy)return;busy=true;dirty=false;try{await ref.set(JSON.parse(JSON.stringify(S)));say('التقدم محفوظ في حسابك.')}catch{say('الحفظ في الحساب لم ينجح. التقدم محفوظ على هذا الجهاز.')}busy=false;if(dirty)push()}
 function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{}dirty=true;clearTimeout(timer);timer=setTimeout(push,800)}
 function put(g,k,v){S[g][k]={...v,t:Date.now()};if(g!=='set'){const d=today();S.days[d]={n:(S.days[d]?.n||0)+1,t:Date.now()}}save()}
-async function connect(){try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
- const r=db.doc('data/users/'+id+'/state'),s=await r.get();if(s.metadata?.fromCache)return;
+async function connect(){try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id||users.cur!=='main')return;
+ const r=db.doc('data/users/'+id+'/state'),s=await r.get();if(s.metadata?.fromCache||users.cur!=='main')return;
  S=merge(S,s.exists?s.data():{});ref=r;save();if(['home','path','plan'].includes(view()))render()}catch{}}
 
 // Standalone site only: ACCOUNT comes from account.js. Each account has its own copy on the device, so users sharing one never mix.
@@ -115,8 +118,25 @@ async function account(u){const n=++turn;clearTimeout(timer);ref=null;me=u;sess=
  for(let wait=2e3;n===turn;wait=Math.min(wait*2,6e4)){try{const r=await ACC.load(u.uid);if(n!==turn)return;S=merge(S,r.data);let rev=r.rev;
   ref={set:async d=>{const x=await ACC.save(u.uid,rev,d,o=>merge(d,o));rev=x.rev;if(x.merged&&n===turn)S=merge(S,x.data)}};save();return render()}catch{if(n!==turn)return;say('مش قادر أوصل لحسابك. التقدم محفوظ على الجهاز وهحاول تاني.');await new Promise(f=>setTimeout(f,wait))}}}
 const authErr=e=>({'auth/email-already-in-use':'الإيميل ده مسجل قبل كده. ادخل بيه بدل ما تعمل حساب جديد.','auth/invalid-credential':'الإيميل أو كلمة السر مش صح.','auth/wrong-password':'كلمة السر مش صح.','auth/user-not-found':'مفيش حساب بالإيميل ده.','auth/weak-password':'كلمة السر لازم تكون 6 حروف أو أكتر.','auth/invalid-email':'اكتب الإيميل بشكل صحيح.','auth/too-many-requests':'محاولات كتير. استنى شوية وجرب تاني.','auth/network-request-failed':'مفيش اتصال بالإنترنت.','auth/popup-closed-by-user':'قفلت نافذة Google قبل ما تكمل.','auth/popup-blocked':'المتصفح منع نافذة Google. اسمح بيها وجرب تاني.'}[e?.code]||'حصلت مشكلة. جرب تاني.');
-function accountView(){if(!ACC)return V.home();if(me){const q=QS.filter(q=>S.quiz[q.id]?.ok).length,avg=Math.round(TOPICS.reduce((a,t)=>a+mastery(t),0)/TOPICS.length),les=TOPICS.filter(t=>S.done[t.id]?.v).length,wr=PRACTICE.filter(x=>S.essays[x.id]).length;
-app.innerHTML=`<div class="hd"><div><h1>أهلًا${me.name?` ${esc(me.name)}`:''}</h1><p><bdi>${esc(me.email)}</bdi></p></div>${owl('happy')}</div><section class="g2"><div class="p"><h2>مستوى التقدم</h2><p class="num">${avg}%</p><table><tr><td>الدروس</td><td>${les} من ${TOPICS.length}</td></tr><tr><td>أسئلة الاختيار الصح</td><td>${q} من ${QS.length}</td></tr><tr><td>الأسئلة المكتوبة</td><td>${wr} من ${PRACTICE.length}</td></tr><tr><td>المصطلحات والجمل المثبتة</td><td>${WS.filter(x=>wb(x)>2).length} من ${WS.length}</td></tr><tr><td>أيام متتالية</td><td>${streak()}</td></tr></table></div>
+const levels=()=>{const q=QS.filter(q=>S.quiz[q.id]?.ok).length,avg=Math.round(TOPICS.reduce((a,t)=>a+mastery(t),0)/TOPICS.length);return `<div class="p"><h2>مستوى التقدم</h2><p class="num">${avg}%</p><table><tr><td>الدروس</td><td>${TOPICS.filter(t=>S.done[t.id]?.v).length} من ${TOPICS.length}</td></tr><tr><td>أسئلة الاختيار الصح</td><td>${q} من ${QS.length}</td></tr><tr><td>الأسئلة المكتوبة</td><td>${PRACTICE.filter(x=>S.essays[x.id]).length} من ${PRACTICE.length}</td></tr><tr><td>المصطلحات والجمل المثبتة</td><td>${WS.filter(x=>wb(x)>2).length} من ${WS.length}</td></tr><tr><td>أيام متتالية</td><td>${streak()}</td></tr></table></div>`};
+// Progress code: gzip + base64, so it can move between devices or versions of the site by copy and paste.
+const pipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+const pack=async o=>{const b=await pipe(JSON.stringify(o),new CompressionStream('gzip'));let s='';for(const c of b)s+=String.fromCharCode(c);return 'DIP1.'+btoa(s)};
+// A code can come from someone else, so nothing in it may act as markup. Written answers are escaped where they are shown.
+const clean=(v,q)=>typeof v==='string'?v.replace(q?/</g:/[<>"'&`]/g,q?'‹':''):Array.isArray(v)?v.map(x=>clean(x,q)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[clean(k),clean(x,q)])):v;
+const unpack=async s=>{s=s.replace(/\s/g,'');if(!s.startsWith('DIP1.'))throw 0;const b=await pipe(Uint8Array.from(atob(s.slice(5)),c=>c.charCodeAt()),new DecompressionStream('gzip')),o=norm(JSON.parse(new TextDecoder().decode(b)));for(const g of GROUPS){if(typeof o[g]!=='object'||Array.isArray(o[g]))throw 0;o[g]=Object.fromEntries(Object.entries(o[g]).filter(([,x])=>x&&typeof x==='object').map(([k,x])=>[clean(k),clean(x,g==='essays'||g==='set'&&k.startsWith('mock-'))]))}return o};
+function usersView(){const c=person(),keep=()=>{try{localStorage.setItem(USERS,JSON.stringify(users));return true}catch{return false}};
+const go=id=>{clearTimeout(timer);if(ref&&dirty)push();ref=null;users.cur=id;keep();key=ukey(id);S=local(key);sess=null;ws=null;say('التقدم محفوظ على هذا الجهاز.');render();if(id==='main'&&window.claude?.use)connect()};
+app.innerHTML=`<div class="hd"><div><h1>${c.n?`أهلًا ${esc(c.n)}`:'حسابي'}</h1><p>كل مستخدم له تقدمه وخطته لوحده.</p></div>${owl('happy')}</div><section class="g2">${levels()}<div class="p"><h2>المستخدمين على الجهاز</h2><div>${users.l.map(u=>`<div class="task"><span>${esc(u.n||'المستخدم الأول')}</span>${u.id===users.cur?'<b>شغال دلوقتي</b>':`<button data-u="${u.id}">افتح</button>`}</div>`).join('')}</div>
+<form id="uf" style="display:grid;gap:10px"><label for="un">مستخدم جديد</label><input id="un" maxlength="40" required autocomplete="off"><button class="go">ضيف وافتح</button></form>
+<details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">غيّر اسم المستخدم الحالي</summary><form id="rf" style="display:grid;gap:10px"><label for="rn">الاسم</label><input id="rn" maxlength="40" required autocomplete="off" value="${esc(c.n)}"><button>احفظ الاسم</button></form></details><p class="sm mut">مفيش كلمة سر: أي حد بيفتح الجهاز ده يقدر يفتح أي مستخدم.</p></div></section>
+<section class="p"><h2>انقل تقدمك لجهاز تاني</h2><p>انسخ الكود من هنا، وعلى الجهاز التاني الصقه في نفس الخانة ودوس «ضيف التقدم». الكود بيجمع التقدمين، ومش بيمسح حاجة.</p><label for="pc">كود التقدم</label><textarea id="pc" dir="ltr" spellcheck="false" style="min-height:110px"></textarea><div class="row"><button class="go" id="pg">هات الكود وانسخه</button><button id="pp">ضيف التقدم</button></div><p id="pm" role="status"></p></section>`;
+app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>go(b.dataset.u));
+$('#uf').onsubmit=e=>{e.preventDefault();const n=$('#un').value.trim();if(!n)return;const id=Date.now().toString(36);users.l.push({id,n});if(!keep()){users.l.pop();$('#pm').textContent='المتصفح ده مانع الحفظ، فمش هينفع تضيف مستخدم.';return}go(id)};
+$('#rf').onsubmit=e=>{e.preventDefault();const n=$('#rn').value.trim();if(n){c.n=n;keep();render()}};
+$('#pg').onclick=async()=>{try{const t=$('#pc');t.value=await pack(S);t.select();try{await navigator.clipboard.writeText(t.value);$('#pm').textContent='الكود اتنسخ.'}catch{$('#pm').textContent='الكود جاهز ومتحدد. انسخه بنفسك.'}}catch{$('#pm').textContent='المتصفح ده قديم ومش بيدعم الكود.'}};
+$('#pp').onclick=async()=>{try{S=merge(S,await unpack($('#pc').value));save();render();$('#pm').textContent='التقدم اتضاف.'}catch{$('#pm').textContent='الكود مش كامل أو مش صح. انسخه كله تاني.'}}}
+function accountView(){if(!ACC)return usersView();if(me){app.innerHTML=`<div class="hd"><div><h1>أهلًا${me.name?` ${esc(me.name)}`:''}</h1><p><bdi>${esc(me.email)}</bdi></p></div>${owl('happy')}</div><section class="g2">${levels()}
 <div class="p"><h2>الحساب</h2><p>تقدمك بيتحفظ في حسابك، وتقدر تكمل من أي جهاز.</p><button class="go" id="ao">خروج</button><details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">حذف الحساب</summary><form id="ad" style="display:grid;gap:10px"><p>الحساب وكل التقدم هيتمسحوا نهائيًا، ومفيش رجوع.</p>${me.google?'':'<label for="ap">كلمة السر للتأكيد</label><input id="ap" type="password" autocomplete="current-password" required dir="ltr">'}<button>احذف حسابي وتقدمي</button><p id="am" role="alert"></p></form></details></div></section>`;
 $('#ao').onclick=async()=>{clearTimeout(timer);await push();await ACC.out()};
 $('#ad').onsubmit=async e=>{e.preventDefault();const k=key,old=ref;clearTimeout(timer);ref=null;try{await ACC.remove($('#ap')?.value);try{localStorage.removeItem(k)}catch{}}catch(x){ref=old;$('#am').textContent=authErr(x)}};return}
@@ -337,12 +357,12 @@ if($('#nx')){$('#nx').onclick=()=>{sess.i++;render()};$('#nx').focus()}$('#stop'
 if(exam){const tick=()=>{const s=Math.max(0,Math.round((sess.end-Date.now())/1000));$('#clk').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){sess.i=n;render()}};clock=setInterval(tick,1000);tick()}}
 function result(){const qs=sess.ids.map(i=>Q[i]),ok=qs.filter(q=>sess.ans[q.id]===q.ok).length,exam=!!sess.end,bad=qs.filter(q=>sess.ans[q.id]!==q.ok&&(exam||sess.ans[q.id])),n=exam?qs.length:Object.keys(sess.ans).length;sess=null;
 app.innerHTML=`<div class="hd"><div><h1>النتيجة</h1><p class="num">${ok} / ${n}</p></div>${owl(n&&ok/n<.5?"sad":"happy")}</div>${bad.length?`<section class="p"><h2>راجع دول</h2>${bad.map(q=>`<div style="border-top:1px solid var(--ln);padding-top:12px"><p class="en">${esc(q.s)}</p><p class="en"><b>${esc(q.ok)}</b></p><p>${q.why} <a href="#lesson-${q.t.id}" style="color:var(--red)">افتح درس <bdi>${q.t.code}</bdi></a></p></div>`).join('')}</section>`:n?'<p>كله صح.</p>':''}<div class="row"><button class="go" id="again">جولة جديدة</button><a class="b" href="#home">خريطة المنهج</a></div>`;$('#again').onclick=render}
-function render(){clearInterval(clock);if(ACC){$('#acc').hidden=false;$('#acc').textContent=me?me.name||'حسابي':'دخول'}const h=view(),k=h.indexOf('-'),r=k<0?h:h.slice(0,k),a=k<0?'':h.slice(k+1),v=V[r]?r:'home';
+function render(){clearInterval(clock);$('#acc').hidden=false;$('#acc').textContent=ACC?me?me.name||'حسابي':'دخول':person().n||'حسابي';const h=view(),k=h.indexOf('-'),r=k<0?h:h.slice(0,k),a=k<0?'':h.slice(k+1),v=V[r]?r:'home';
 $('#nav').innerHTML=NAV.map(([i,n])=>`<a href="#${i}" ${i===v||i==='path'&&v==='lesson'?'aria-current="page"':''}>${n}</a>`).join('');const cur=$('#nav [aria-current]');if(cur)$('#nav').scrollLeft+=cur.getBoundingClientRect().left-$('#nav').getBoundingClientRect().left-20;V[v](a)}
 addEventListener('hashchange',()=>{scrollTo(0,0);render();app.focus({preventScroll:true})});
 addEventListener('claude:export',e=>{if($('#list'))e.detail.setRows('#list',TOPICS.map(t=>({المعيار:t.code,الموضوع:t.ar,الإتقان:mastery(t)+'%'})))});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({sess}));
-const boot=d=>{if(d?.sess)sess=d.sess;render();if(ACC)ACC.on(account);else if(window.claude?.use)connect()};
+const boot=d=>{if(d?.sess)sess=d.sess;render();if(ACC)ACC.on(account);else if(window.claude?.use&&users.cur==='main')connect()};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
