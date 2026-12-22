@@ -20,6 +20,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `write.js`, `mixed.js`: written questions. `exam.js`, `exam2.js`: mock exams
 - `words.js`: terms and exam phrases
 - `marker.js`: prompt and checks for marking written answers with Claude (works only inside claude.ai)
+- `journal.js`: journal entry trainer
 - `coach.js`: expected score and daily session. `live.js`: touch, keyboard and small effects
 - `group.js`, `grouppl.js`: consolidation trainers
 - `index.html`: styles and screens
