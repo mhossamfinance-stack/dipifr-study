@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مذاكرة DipIFR</title>
+<meta name="claude:search" content="Arabic study site for the ACCA DipIFR diploma, with English accounting terms. Learners work through every outcome of the official 2027 syllabus on a coverage map, with a lesson and questions for each, a dated study plan, spaced-repetition flashcards, two timed four-question mock exams with a small spreadsheet, a score log for official past papers, 40 written questions with marking schemes, eight of them multi-standard, step-by-step trainers for consolidated statements with new numbers each time, an accounting vocabulary and exam phrase trainer, and lease, goodwill and impairment calculators.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fff,#191630);--ink:light-dark(#2b2350,#f4f1ff);--p:light-dark(#eef7ff,#272248);--red:light-dark(#2a62cf,#a9c6ff);--on:light-dark(#fff,#191630);--mut:light-dark(#5b5578,#c0bad9);--ln:light-dark(#cfe0f2,#463f70);--dk:light-dark(#ffe27a,#2f2958);--dki:light-dark(#2b2350,#f4f1ff);--ok:light-dark(#157049,#86dcae);--a:#cfe1ff;--b:#c6f0df;--c:#ffdcc2;--d:#e4d6ff;--e:#ffd1e1;--ki:#2b2350;--ok:light-dark(#1d6b45,#7fd0a4)}
+*{box-sizing:border-box;min-width:0}
+.words td{padding-inline:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,48px);line-height:1.2}h2{font-size:26px;line-height:1.3}h3{font-size:18px}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+h1,h2,h3,header b,.num,.hook{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif}
+header{background:var(--dk);color:var(--dki)}
+header .w{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+header b{font-size:18px;padding-block:12px}
+#acc{margin-inline-start:auto;min-height:44px;padding-inline:14px;align-content:center;color:inherit;font-weight:700}#nav{flex-basis:100%}
+nav{display:flex;overflow-x:auto}nav a{flex:none;color:var(--dki);text-decoration:none;padding:12px;min-height:44px;border-bottom:3px solid transparent}
+nav a[aria-current]{font-weight:700;border-color:#ef4f6b}
+main{padding-block:28px 64px}main>*+*{margin-top:28px}
+.p,.kb{border-radius:20px}.p{background:var(--p);padding:clamp(16px,3vw,28px)}.p>*+*{margin-top:14px}
+.g2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:end}
+.mut{color:var(--mut)}.sm{font-size:14px}
+button,.b,select,input,textarea{font:inherit;color:inherit}
+button,.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:14px;background:none;cursor:pointer;text-decoration:none;color:inherit}
+.go{background:var(--red);border-color:var(--red);color:var(--on);font-weight:700}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{border-radius:12px}input,select{min-height:44px;padding:8px 10px;background:var(--p);border:1px solid var(--mut);width:100%}
+textarea{width:100%;min-height:220px;padding:14px;background:var(--bg);border:1px solid var(--mut);direction:ltr;text-align:left}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.area{display:grid;grid-template-columns:130px 1fr;gap:8px 16px;padding-block:12px;border-top:1px solid var(--ln)}
+.tiles{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.t{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:88px;padding:8px 10px 12px;border-radius:14px;background:var(--k);color:var(--ki);text-decoration:none;line-height:1.35;overflow:hidden}
+.t b{direction:ltr;text-align:right}.t span{font-size:13px}
+.t i{position:absolute;bottom:0;right:0;height:8px;background:#ef4f6b}
+.k-a{--k:var(--a)}.k-b{--k:var(--b)}.k-c{--k:var(--c)}.k-d{--k:var(--d)}.k-e{--k:var(--e)}.kb{background:var(--k);color:var(--ki);padding:clamp(18px,4vw,36px)}.kb>*+*{margin-top:12px}.hook{font-size:clamp(20px,3vw,28px);line-height:1.45;font-weight:700}
+.task{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--ln)}.task label{display:flex;gap:12px;align-items:center;flex:1 1 240px;min-height:44px;cursor:pointer}.task input{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--red)}.task.ok label{text-decoration:line-through;color:var(--mut)}
+.chip{display:inline-block;border-radius:99px;background:var(--k);color:var(--ki);text-decoration:none;padding:4px 10px;direction:ltr;font-size:14px}.now{outline:3px solid var(--red)}
+.t:hover{outline:2px solid var(--ink)}
+.num{font-size:44px;line-height:1.1;font-weight:700;direction:ltr;unicode-bidi:isolate}
+table{border-collapse:collapse;width:100%}td{padding:8px 0;border-top:1px solid var(--ln)}td:last-child{text-align:left;font-variant-numeric:tabular-nums;font-weight:500;padding-inline-start:12px}td bdi{unicode-bidi:isolate}
+ul{margin:0;padding-inline-start:20px}li+li{margin-top:8px}
+.warn{background:#ffe9a3;color:#2b2350;display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center}.warn>.art{grid-row:span 2;width:84px}.warn>*+*{margin-top:0}
+.en{direction:ltr;text-align:left}
+.opt{display:flex;width:100%;justify-content:flex-start;text-align:left;direction:ltr;margin-top:8px}
+.opt.y{border:2px solid var(--ok);font-weight:700}.opt.n{border:2px solid var(--red);text-decoration:line-through}
+.card{min-height:220px;display:grid;place-content:center;text-align:center;font-size:22px;gap:14px}
+label{display:block}.chk{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--ln);direction:ltr;text-align:left}.chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--red)}
+.bar,.bar i{border-radius:9px}.bar{height:10px;background:var(--ln)}.bar i{display:block;height:100%;background:var(--red)}
+footer{border-top:1px solid var(--ln);padding-block:20px}
+@media(max-width:600px){.area{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.t{padding-inline:7px}.t b{font-size:14px}}
+.parts td:last-child{white-space:nowrap}.fin{font-size:15px}.fin td,.fin th{padding:6px 8px;text-align:right;border-top:1px solid var(--ln)}.fin td:first-child,.fin th:first-child{text-align:left}.fin tr.tot td{font-weight:700}
+.sheet{border-collapse:collapse;direction:ltr;width:auto}.sheet td,.sheet th{padding:0;border:1px solid var(--ln);font-size:14px}.sheet th{padding:4px 8px;background:var(--p);font-weight:500}.sheet input{border:0;border-radius:0;min-height:36px;width:118px;padding:4px 6px;background:var(--bg);font-size:16px;text-align:right}.sheet td:nth-child(2) input{width:230px;text-align:left}
+.qnav a{flex:1 1 120px}.qnav a[aria-current]{background:var(--ink);color:var(--bg)}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.four input{padding:8px 4px;text-align:center}.sit>*+*{margin-top:12px}
+.art{width:96px;height:auto;flex:none}.scene{display:block;width:100%;height:clamp(190px,26vw,300px);border-radius:24px}
+.area h3 .art{width:52px;display:block}.hd{display:flex;gap:16px;align-items:center;justify-content:space-between}.hd .art{width:clamp(84px,14vw,150px)}
+.kb .go{background:#2b2350;border-color:#2b2350;color:#fff}.kb a:not(.b){color:inherit}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mem button{min-height:92px;padding:6px;border:0;background:#8f70e6;color:#fff;font-size:15px;line-height:1.3;font-weight:700}.mem .up{background:#ffe27a;color:#2b2350}.mem .hit{background:#c6f0df;color:#2b2350}
+.tower{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:20px}.sky{background:#c4eaff;border-radius:20px;display:flex;flex-direction:column-reverse;align-items:center;min-height:380px;padding:0 10px;border-bottom:16px solid #6fca97;overflow:hidden}.sky i{width:92px;height:22px;border:2px solid #2b2350;border-bottom:0;background:repeating-linear-gradient(90deg,#fff6c9 0 12px,transparent 12px 24px) 12px 6px/72px 9px no-repeat,var(--f)}.sky .art{width:74px;margin-bottom:-4px}
+.say{display:flex;gap:14px;align-items:center}.say .art{width:80px}.big{flex:1 1 140px;min-height:72px;font-size:20px;font-weight:700}
+@media(max-width:600px){.tower{grid-template-columns:minmax(0,1fr) 104px;gap:10px}.sky i{width:76px}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.mem button{font-size:13px}}
+.oc{border-top:1px solid var(--ln);padding-block:6px}.oc summary{cursor:pointer;min-height:44px;display:flex;gap:10px;align-items:center;font-weight:700}.oc summary::marker{content:''}.oc[open]{padding-bottom:18px}.oc>*+*{margin-top:12px}.oc .code{direction:ltr;flex:none;min-width:48px;padding:2px 8px;border-radius:99px;background:var(--k);text-align:center;font-size:14px;color:var(--ki)}
+.st{margin-inline-start:auto;flex:none;font-size:14px;font-weight:500;padding:2px 10px;border-radius:99px;background:#ffd6d6;color:#8a1022}.st.l1{background:#ffe9a3;color:#5c4200}.st.l2{background:#cfe1ff;color:#163f8f}.st.l3{background:#c6f0df;color:#0c5239}
+.dots{display:flex;flex-wrap:wrap;gap:6px}.dots a{direction:ltr;min-width:52px;min-height:44px;display:grid;place-items:center;text-decoration:none;margin:0}
+input[aria-invalid=true]{border:2px solid #c2183a}.kb input{background:#fff;color:#2b2350}.fin .st{display:none}.p>.say{margin:0}
+</style></head><body>
+<header><div class="w"><b>مذاكرة DipIFR</b><a id="acc" href="#account" hidden></a><nav aria-label="الأقسام" id="nav"></nav></div></header>
+<main class="w" id="app" tabindex="-1" style="outline:0"><p>جارٍ التحميل…</p></main>
+<footer><div class="w sm mut"><p id="sync" role="status">التقدم محفوظ على هذا الجهاز.</p><p>محتوى تعليمي مستقل، غير تابع لـACCA. الشرح مكتوب على بنود Study Guide الرسمية لدورة ديسمبر 2026 ويونيو 2027.</p></div></footer>
+<script src="content.js"></script>
+<script src="exam.js"></script>
+<script src="fun.js"></script>
+<script src="syl1.js"></script>
+<script src="syl2.js"></script>
+<script src="syl3.js"></script>
+<script src="write.js"></script>
+<script src="mixed.js"></script>
+<script src="words.js"></script>
+<script src="group.js"></script>
+<script src="grouppl.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const DAY=864e5,today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const f=n=>Math.round(n).toLocaleString('en-US');
+const T=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const CARDS=TOPICS.flatMap(t=>t.cards.map((c,i)=>({id:c[2]||t.id+'-c'+i,t,q:c[0],a:c[1]})));
+const mk=(id,t,q,c)=>({id,t,c,s:q[0],ok:q[1],o:q.slice(1,5),why:q[5]});
+const QS=[...TOPICS.flatMap(t=>t.qs.map((q,i)=>mk(q[6]||t.id+'-q'+i,t,q))),...SYL.flatMap(o=>o.q.map((q,i)=>mk('s-'+o.c.replace(/\W/g,'')+'-'+i,T[o.t],q,o.c)))];
+const Q=Object.fromEntries(QS.map(q=>[q.id,q]));
+// Every stored item carries t (time) so two devices can be merged item by item.
+const KEY='dipifr-v1',GROUPS=['done','cards','quiz','days','essays','set','plan'];
+const norm=x=>Object.fromEntries(GROUPS.map(g=>[g,x&&x[g]||{}]));
+const local=k=>{try{return norm(JSON.parse(localStorage.getItem(k)))}catch{return norm()}};
+let key=KEY,S=local(KEY);
+const merge=(a,b)=>{const r=norm(a);b=norm(b);for(const g of GROUPS){r[g]={...r[g]};for(const k in b[g])if(!r[g][k]||(b[g][k].t||0)>(r[g][k].t||0))r[g][k]=b[g][k]}return r};
+let ref=null,busy=false,dirty=false,timer;
+const say=m=>$('#sync').textContent=m;
+async function push(){if(!ref||busy)return;busy=true;dirty=false;try{await ref.set(JSON.parse(JSON.stringify(S)));say('التقدم محفوظ في حسابك.')}catch{say('الحفظ في الحساب لم ينجح. التقدم محفوظ على هذا الجهاز.')}busy=false;if(dirty)push()}
+function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{}dirty=true;clearTimeout(timer);timer=setTimeout(push,800)}
+function put(g,k,v){S[g][k]={...v,t:Date.now()};if(g!=='set'){const d=today();S.days[d]={n:(S.days[d]?.n||0)+1,t:Date.now()}}save()}
+async function connect(){try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+ const r=db.doc('data/users/'+id+'/state'),s=await r.get();if(s.metadata?.fromCache)return;
+ S=merge(S,s.exists?s.data():{});ref=r;save();if(['home','path','plan'].includes(view()))render()}catch{}}
+
+// Standalone site only: ACCOUNT comes from account.js. Each account has its own copy on the device, so users sharing one never mix.
+const ACC=window.ACCOUNT;let me=null,turn=0;
+async function account(u){const n=++turn;clearTimeout(timer);ref=null;me=u;sess=null;ws=null;
+ if(!u){key=KEY;S=local(KEY);say('التقدم محفوظ على هذا الجهاز.');return render()}
+ const guest=local(KEY);key=KEY+':'+u.uid;S=merge(local(key),guest);try{localStorage.setItem(key,JSON.stringify(S));localStorage.removeItem(KEY)}catch{}render();say('جاري تحميل تقدمك.');
+ for(let wait=2e3;n===turn;wait=Math.min(wait*2,6e4)){try{const r=await ACC.load(u.uid);if(n!==turn)return;S=merge(S,r.data);let rev=r.rev;
+  ref={set:async d=>{const x=await ACC.save(u.uid,rev,d,o=>merge(d,o));rev=x.rev;if(x.merged&&n===turn)S=merge(S,x.data)}};save();return render()}catch{if(n!==turn)return;say('مش قادر أوصل لحسابك. التقدم محفوظ على الجهاز وهحاول تاني.');await new Promise(f=>setTimeout(f,wait))}}}
+const authErr=e=>({'auth/email-already-in-use':'الإيميل ده مسجل قبل كده. ادخل بيه بدل ما تعمل حساب جديد.','auth/invalid-credential':'الإيميل أو كلمة السر مش صح.','auth/wrong-password':'كلمة السر مش صح.','auth/user-not-found':'مفيش حساب بالإيميل ده.','auth/weak-password':'كلمة السر لازم تكون 6 حروف أو أكتر.','auth/invalid-email':'اكتب الإيميل بشكل صحيح.','auth/too-many-requests':'محاولات كتير. استنى شوية وجرب تاني.','auth/network-request-failed':'مفيش اتصال بالإنترنت.','auth/popup-closed-by-user':'قفلت نافذة Google قبل ما تكمل.','auth/popup-blocked':'المتصفح منع نافذة Google. اسمح بيها وجرب تاني.'}[e?.code]||'حصلت مشكلة. جرب تاني.');
+function accountView(){if(!ACC)return V.home();if(me){const q=QS.filter(q=>S.quiz[q.id]?.ok).length,avg=Math.round(TOPICS.reduce((a,t)=>a+mastery(t),0)/TOPICS.length),les=TOPICS.filter(t=>S.done[t.id]?.v).length,wr=PRACTICE.filter(x=>S.essays[x.id]).length;
+app.innerHTML=`<div class="hd"><div><h1>أهلًا${me.name?` ${esc(me.name)}`:''}</h1><p><bdi>${esc(me.email)}</bdi></p></div>${owl('happy')}</div><section class="g2"><div class="p"><h2>مستوى التقدم</h2><p class="num">${avg}%</p><table><tr><td>الدروس</td><td>${les} من ${TOPICS.length}</td></tr><tr><td>أسئلة الاختيار الصح</td><td>${q} من ${QS.length}</td></tr><tr><td>الأسئلة المكتوبة</td><td>${wr} من ${PRACTICE.length}</td></tr><tr><td>المصطلحات والجمل المثبتة</td><td>${WS.filter(x=>wb(x)>2).length} من ${WS.length}</td></tr><tr><td>أيام متتالية</td><td>${streak()}</td></tr></table></div>
+<div class="p"><h2>الحساب</h2><p>تقدمك بيتحفظ في حسابك، وتقدر تكمل من أي جهاز.</p><button class="go" id="ao">خروج</button><details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">حذف الحساب</summary><form id="ad" style="display:grid;gap:10px"><p>الحساب وكل التقدم هيتمسحوا نهائيًا، ومفيش رجوع.</p>${me.google?'':'<label for="ap">كلمة السر للتأكيد</label><input id="ap" type="password" autocomplete="current-password" required dir="ltr">'}<button>احذف حسابي وتقدمي</button><p id="am" role="alert"></p></form></details></div></section>`;
+$('#ao').onclick=async()=>{clearTimeout(timer);await push();await ACC.out()};
+$('#ad').onsubmit=async e=>{e.preventDefault();const k=key,old=ref;clearTimeout(timer);ref=null;try{await ACC.remove($('#ap')?.value);try{localStorage.removeItem(k)}catch{}}catch(x){ref=old;$('#am').textContent=authErr(x)}};return}
+let up=false;const draw=()=>{app.innerHTML=`<div class="hd"><div><h1>${up?'حساب جديد':'دخول'}</h1><p>الحساب بيحفظ تقدمك ويخليك تكمل من أي جهاز. التقدم اللي على الجهاز ده هيتنقل للحساب.</p></div>${owl('happy')}</div><section class="p" style="max-width:460px"><form id="af" style="display:grid;gap:10px">${up?'<label for="an">الاسم</label><input id="an" autocomplete="name" maxlength="60" required>':''}<label for="ae">الإيميل</label><input id="ae" type="email" autocomplete="email" required dir="ltr"><label for="ap">كلمة السر</label><input id="ap" type="password" autocomplete="${up?'new-password':'current-password'}" ${up?'minlength="6"':''} required dir="ltr"><button class="go">${up?'اعمل الحساب':'ادخل'}</button></form><p id="am" role="alert"></p><div class="row"><button id="ag">ادخل بحساب Google</button><button id="at">${up?'عندي حساب':'حساب جديد'}</button>${up?'':'<button id="ar">نسيت كلمة السر</button>'}</div></section>`;
+const msg=t=>$('#am')&&($('#am').textContent=t),run=async f=>{msg('');try{await f()}catch(e){msg(authErr(e))}};
+$('#at').onclick=()=>{up=!up;draw()};$('#ag').onclick=()=>run(ACC.google);
+$('#af').onsubmit=e=>{e.preventDefault();run(async()=>{if(up){const u=await ACC.up($('#an').value.trim(),$('#ae').value.trim(),$('#ap').value);if(me)me=u;render()}else await ACC.in($('#ae').value.trim(),$('#ap').value)})};
+if($('#ar'))$('#ar').onclick=()=>$('#ae').reportValidity()&&run(async()=>{await ACC.reset($('#ae').value.trim());msg('لو الإيميل مسجل، هيوصلك رابط لتغيير كلمة السر.')})};draw()}
+
+const ans=(id,ok)=>{const o=S.quiz[id];put('quiz',id,{ok,s:ok?(o?.ok&&o.s||Date.now()):0})};
+const fixed=q=>{const a=S.quiz[q.id];return !!(a?.ok&&a.s&&a.t-a.s>=7*DAY)};
+const oc=o=>{const l=QS.filter(q=>q.c===o.c),n=l.filter(q=>S.quiz[q.id]?.ok).length;return {l,n,read:!!S.done['o-'+o.c]?.v,lvl:l.every(fixed)?3:n===l.length?2:S.done['o-'+o.c]?.v||n?1:0}};
+const mastery=t=>{const q=QS.filter(x=>x.t===t),c=CARDS.filter(x=>x.t===t);const os=SYL.filter(o=>o.t===t.id);return Math.round((S.done[t.id]?.v?40:40*os.filter(o=>S.done['o-'+o.c]?.v).length/(os.length||1))+40*q.filter(x=>S.quiz[x.id]?.ok).length/q.length+20*c.filter(x=>(S.cards[x.id]?.b||0)>1).length/c.length)};
+const due=()=>CARDS.filter(c=>S.cards[c.id]&&S.cards[c.id].due<=today()||!S.cards[c.id]&&S.done[c.t.id]?.v);
+const wrong=()=>QS.filter(q=>S.quiz[q.id]&&!S.quiz[q.id].ok);
+const streak=()=>{let n=0,d=new Date();const k=()=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!S.days[k()])d.setDate(d.getDate()-1);while(S.days[k()]){n++;d.setDate(d.getDate()-1)}return n};
+const dt=x=>new Date(x+'T00:00'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),add=(x,n)=>{const d=dt(x);d.setDate(d.getDate()+n);return iso(d)};
+const show=x=>dt(x).toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+// Steps around each lecture: [id, day offset, when, what]
+const STEPS=[['r',-1,'قبلها بيوم','اقرأ الدرس'],['l',0,'يوم المحاضرة','احضر ودوّن أسئلتك'],['c',1,'بعدها بيوم','راجع الكروت'],['v',2,'بعدها بيومين','تدرب على المصطلحات والجمل'],['q',3,'بعدها بـ3 أيام','حل الأسئلة'],['q2',10,'بعدها بـ10 أيام','أعد الأسئلة'],['q3',30,'بعدها بـ30 يوم','اختبار تثبيت']];
+let TASKS;
+const tasks=()=>TASKS||(TASKS=[...COURSE.flatMap((c,i)=>STEPS.map(x=>({id:c[0]+x[0],d:add(c[0],x[1]),k:x[0],s:i,tp:c[2],n:x[3],l:c[1]}))),...FINAL.flatMap((c,i)=>(c[2].length?[['c',0,'راجع الكروت'],['v',1,'راجع المصطلحات والجمل'],['q',2,'حل أسئلة المجموعة'],['p',4,'سؤال مكتوب بالوقت']]:[['m',0,'الامتحان التجريبي الأول، 195 دقيقة'],['w',2,'صحّح أخطاءك المسجلة'],['m2',5,'الامتحان التجريبي الثاني، 195 دقيقة'],['w2',7,'راجع أضعف المعايير']]).map(x=>({id:'f'+c[0]+x[0],d:add(c[0],x[1]),k:x[0],s:'f'+i,tp:c[2],n:x[2],l:''})))].sort((a,b)=>a.d<b.d?-1:1));
+const chips=l=>l.map(i=>`<a class="chip k-${T[i].area}" href="#lesson-${i}">${T[i].code}</a>`).join('');
+const row=t=>{const b={r:'افتح',c:'الكروت',v:'تدرب',q:'ابدأ',q2:'ابدأ',q3:'ابدأ',p:'الأسئلة',m:'افتح',m2:'افتح',w:'الأخطاء',w2:'الدروس'}[t.k],v=S.plan[t.id]?.v;return `<div class="task ${v?'ok':''}"><label><input type="checkbox" id="t-${t.id}" data-t="${t.id}" ${v?'checked':''}><span>${t.n}${t.l?` <bdi>${t.l}</bdi>`:''}<br><span class="sm mut">${show(t.d)}</span></span></label>${b?`<button data-go="${t.id}">${b}</button>`:''}</div>`};
+function wire(){app.querySelectorAll('[data-t]').forEach(e=>e.onchange=()=>{put('plan',e.dataset.t,{v:e.checked});e.closest('.task').classList.toggle('ok',e.checked)});
+app.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{const t=tasks().find(x=>x.id===e.dataset.go);if(t.k==='r')location.hash='lesson-'+t.tp[0];else if(t.k==='c'){CARDS.filter(c=>t.tp.includes(c.t.id)).forEach(c=>{S.cards[c.id]={b:S.cards[c.id]?.b||0,due:today(),t:Date.now()}});save();location.hash='cards'}else if(t.k==='v')wgo(WS.filter(x=>t.tp.includes(x.t)));else if(t.k[0]==='q'){sess=null;start(mix(QS.filter(q=>t.tp.includes(q.t.id))))}else location.hash={p:'practice',m:'prep-a1',m2:'prep-b1',w:'quiz',w2:'path'}[t.k]})}
+const NAV=[['home','اليوم'],['plan','الخطة'],['path','الدروس'],['cover','خريطة التغطية'],['cards','الكروت'],['quiz','الأسئلة'],['words','المصطلحات'],['practice','أسئلة مكتوبة'],['group','مدرب التجميع'],['prep','التجهيز للامتحان'],['play','ألعاب'],['lab','معمل الأرقام']];
+const view=()=>decodeURIComponent(location.hash.slice(1))||'home';
+let clock,sess=null;
+const map=()=>Object.entries(AREAS).map(([k,n])=>`<div class="area"><h3>${PIC[k]}${n}</h3><div class="tiles">${TOPICS.filter(t=>t.area===k).map(t=>{const m=mastery(t);return `<a class="t k-${k}" href="#lesson-${t.id}" aria-label="${t.code} ${t.ar}، الإتقان ${m}%"><b>${t.code}</b><span>${t.ar}</span><i style="width:${m}%"></i></a>`}).join('')}</div></div>`).join('');
+
+const V={
+home(){const ts=tasks(),now=today(),day=ts.filter(t=>t.d===now),late=ts.filter(t=>t.d<now&&t.d>=add(now,-10)&&!S.plan[t.id]?.v),avg=Math.round(TOPICS.reduce((a,t)=>a+mastery(t),0)/TOPICS.length),nx=COURSE.find(c=>c[0]>=now),ex=S.set.exam?.v,left=Math.round((dt(ex||'2027-06-01')-dt(now))/DAY),d=due().length,w=wrong().length,up=ts.filter(t=>t.d>now&&!S.plan[t.id]?.v).slice(0,3);
+app.innerHTML=`${SCENE}<div class="top"><div><h1>مذاكرة النهارده</h1><p class="mut">${show(now)}</p></div><div class="row"><span class="num">${avg}%</span><span class="mut">إتقان عام<br>${streak()} يوم متتالي</span></div></div>
+<section class="g2"><div class="p"><h2>مهامك</h2><div>${day.map(row).join('')||'<p>مفيش مهام مجدولة النهارده.</p>'}</div>${late.length?`<h3>متأخر عليك</h3><div>${late.map(row).join('')}</div>`:''}${!day.length&&!late.length&&up.length?`<h3>الجاي</h3><div>${up.map(row).join('')}</div>`:''}
+<div class="row"><a class="b" href="#cards">${d?`راجع ${d} كارت`:'الكروت'}</a><a class="b" href="#quiz">${w?`صحّح ${w} غلطة`:'حل أسئلة'}</a><a class="b" href="#words">${wdue().length?`راجع ${wdue().length} مصطلح`:'المصطلحات'}</a></div></div>
+<div class="p">${nx?`<h2>المحاضرة الجاية</h2><p>${show(nx[0])}، 7:30 مساءً بتوقيت القاهرة</p><p class="row">${chips(nx[2])}</p>`:'<h2>خلصت المحاضرات</h2><p>إنت في مرحلة المراجعة النهائية.</p>'}
+<h2>الامتحان</h2><label for="exam">تاريخ امتحانك في دورة يونيو 2027</label><input type="date" id="exam" value="${esc(ex)}"><p>${left<0?'التاريخ ده فات.':`${ex?'فاضل':'لحد أول يونيو فاضل'} <b>${left}</b> يوم.`} الامتحان 3 ساعات وربع، يعني حوالي 1.95 دقيقة للدرجة.</p></div></section>
+<section><h2 style="margin-bottom:12px">خريطة المعايير</h2>${map()}<p class="sm mut">الشريط الأحمر أسفل كل معيار هو نسبة الإتقان: 40% للدرس، 40% للأسئلة، 20% للكروت.</p></section>`;
+$('#exam').onchange=e=>{put('set','exam',{v:e.target.value});render()};wire()},
+plan(){const now=today(),ts=tasks(),nx=COURSE.find(c=>c[0]>=now),box=(d,h,tp,ls,cur)=>{const n=ls.filter(t=>S.plan[t.id]?.v).length;return `<details class="p ${cur?'now':''}" ${cur?'open':''}><summary style="cursor:pointer"><b>${show(d)}</b> <span class="mut">${n} من ${ls.length} تمت</span><br>${h}</summary><p class="row">${chips(tp)}</p><div>${ls.map(row).join('')}</div></details>`};
+app.innerHTML=`<h1>الخطة لحد الامتحان</h1><section class="g2"><div class="kb k-a"><h2>1. مع الكورس</h2><p>19 ديسمبر لـ24 أبريل. كل محاضرة لها 7 خطوات موزعة، عشان المعلومة تثبت.</p></div><div class="kb k-c"><h2>2. مراجعة مجمعة</h2><p>25 أبريل لـ22 مايو. كل أسبوع مجموعة معايير وسؤال مقالي بالوقت.</p></div><div class="kb k-e"><h2>3. امتحانات</h2><p>من 23 مايو. امتحان كامل 195 دقيقة، ثم تصحيح الأخطاء فقط.</p></div></section>
+<section class="p"><h2>دورة كل محاضرة</h2><table>${STEPS.map(x=>`<tr><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</table></section>
+<section style="display:grid;gap:10px"><h2>المحاضرات</h2>${COURSE.map((c,i)=>box(c[0],`<bdi>${c[1]}</bdi>`,c[2],ts.filter(t=>t.s===i),c===nx)).join('')}<p class="sm mut">المواعيد من جدول كورسك. في رمضان المحاضرات بعد التراويح.</p></section>
+<section style="display:grid;gap:10px"><h2>المراجعة النهائية</h2>${FINAL.map((c,i)=>box(c[0],c[1],c[2],ts.filter(t=>t.s==='f'+i),!nx&&c===FINAL.filter(x=>x[0]<=now).pop())).join('')}</section>`;wire()},
+path(){app.innerHTML=`<div class="top"><h1>الدروس</h1><p>${TOPICS.filter(t=>S.done[t.id]?.v).length} من ${TOPICS.length} خلصوا</p></div><label for="find">ابحث برقم المعيار أو الموضوع</label><input id="find" type="search"><section class="p"><table><tbody id="list"></tbody></table></section>`;
+const draw=()=>{const s=$('#find').value.trim().toLowerCase();$('#list').innerHTML=TOPICS.filter(t=>(t.code+t.name+t.ar).toLowerCase().includes(s)).map(t=>`<tr><td><a class="b" style="border:0;padding:0;justify-content:flex-start;text-align:start" href="#lesson-${t.id}"><span><b><bdi>${t.code}</bdi></b> ${t.ar}<br><span class="sm mut"><bdi>${t.name}</bdi></span></span></a></td><td>${mastery(t)}%</td></tr>`).join('')||'<tr><td>مفيش نتيجة. جرّب رقم المعيار.</td></tr>'};$('#find').oninput=draw;draw()},
+cover(){const NM={A:'الأساس والأخلاقيات',B:'عناصر القوائم المالية',C:'العرض والإفصاح',D:'المجموعات'},L=['لسه','بدأت','اتحل صح','متقن'],all=SYL.map(o=>[o,oc(o)]),k=l=>all.filter(x=>x[1].lvl>=l).length;
+app.innerHTML=`<div class="hd"><div><h1>خريطة التغطية</h1><p>كل بند في منهج ACCA الرسمي، ديسمبر 2026 ليونيو 2027.</p></div>${owl()}</div>
+<section class="g2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${[['بدأتها',1,'a'],['حليت كل أسئلتها صح',2,'c'],['متقنة',3,'b']].map(x=>`<div class="kb k-${x[2]}"><p class="num">${k(x[1])} / ${SYL.length}</p><p>${x[0]}</p></div>`).join('')}</section>
+<section class="p"><p>«متقن» يعني جاوبت كل أسئلة البند صح مرتين على الأقل، وبينهم 7 أيام أو أكتر. اضغط على أي بند يفتح شرحه.</p><p class="row">${L.map((x,i)=>`<span class="st l${i}" style="margin:0">${x}</span>`).join('')}</p>${Object.entries(NM).map(([c,n])=>`<h2>${c}. ${n}</h2><div class="dots">${all.filter(x=>x[0].c[0]===c&&!x[0].c.includes(' ')).map(([o,s])=>`<a class="st l${s.lvl}" href="#lesson-${o.t}-${o.c}" title="${o.n}" aria-label="${o.c} ${o.n}، ${L[s.lvl]}">${o.c}</a>`).join('')}</div>`).join('')}<h2>معايير في قائمة الامتحان من غير بند منفصل</h2><div class="dots">${all.filter(x=>x[0].c.includes(' ')).map(([o,s])=>`<a class="st l${s.lvl}" href="#lesson-${o.t}">${o.c}</a>`).join('')}</div></section>
+<section class="p"><h2>برة الامتحان، ما تضيعش وقتك فيها</h2><p>المستبعد حسب المنهج: الشركات التابعة الأجنبية، والمجموعات المعقدة، والشراء على مراحل والبيع الجزئي، وإعداد cash flow وinterim، والتأمين والبنوك، والتضخم المفرط، وخطط المعاشات متعددة أصحاب العمل. وIFRS 1 مش في قائمة الامتحان.</p><p>قسم E مهارات الكمبيوتر، وتدريبه في <a href="#prep">التجهيز للامتحان</a>.</p></section>`},
+lesson(arg){const [id,code]=arg.split('-'),t=T[id];if(!t)return V.path();const i=TOPICS.indexOf(t),n=TOPICS[i+1];
+app.innerHTML=`<section class="kb hd k-${t.area}"><div><p>${AREAS[t.area]}</p><h1><bdi>${t.code}</bdi>: ${t.ar}</h1><p><bdi>${t.name}</bdi></p><p class="hook">${HOOK[id]}</p></div>${PIC[t.area]}</section>
+<section class="p"><h2>الشرح الكامل</h2><p class="mut">كل بند من منهج ACCA. افتحه، ذاكره، وحل أسئلته.</p>${SYL.filter(o=>o.t===id).map((o,i)=>{const s=oc(o);return `<details class="oc k-${t.area}" id="oc-${o.c.replace(' ','')}" ${code?(o.c===code?'open':''):i?'':'open'}><summary><span class="code">${o.c}</span>${o.n}<span class="st l${s.lvl}">${['لسه','بدأت','اتحل صح','متقن'][s.lvl]}</span></summary><ul>${o.p.map(p=>`<li>${p}</li>`).join('')}</ul>${o.x?`<h3>مثال: ${o.x[0]}</h3><table>${o.x[1].map(r=>`<tr><td><bdi>${r[0]}</bdi></td><td><bdi>${r[1]}</bdi></td></tr>`).join('')}</table>`:''}<div class="row"><button class="go" data-oq="${o.c}">حل ${s.l.length} أسئلة على البند</button>${s.n?`<span class="mut">${s.n} من ${s.l.length} صح</span>`:''}</div></details>`}).join('')}</section>
+${!t.ex?'':`<section class="g2"><div class="p"><h2>ملخص سريع</h2><ul>${t.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+<div class="p"><h2>مثال محلول</h2><p>${t.ex.t}</p><table>${t.ex.rows.map(r=>`<tr><td><bdi>${r[0]}</bdi></td><td><bdi>${r[1]}</bdi></td></tr>`).join('')}</table><p class="mut">${t.ex.note}</p></div></section>`}
+<section class="p warn">${owl()}<h2>فخ الامتحان</h2><p>${t.trap}</p></section>
+${[1].map(()=>{const l=PRACTICE.filter(x=>x.t.includes(id));return `<section class="p"><h2>اكتب إجابة كاملة</h2>${l.map(x=>`<div class="task"><span style="flex:1 1 240px"><b><bdi>${x.title}</bdi></b></span><a class="b" href="#practice-${x.id}">${S.essays[x.id]?'كمّل':'ابدأ'}</a></div>`).join('')}${['ifrs3','ifrs10','ias28'].includes(id)?'<div class="task"><span style="flex:1 1 240px"><b>مدرب التجميع، خطوة خطوة</b></span><a class="b" href="#group">ابدأ</a></div>':''}</section>`}).join('')}
+<section class="g2"><div class="p"><h2>مصطلحات الدرس</h2><table class="words">${TERMS.filter(x=>x.t===id).map(x=>`<tr><td class="en"><b>${x.en}</b></td><td>${x.ar}</td></tr>`).join('')}</table><button id="lw">تدرب على المصطلحات</button></div><div class="p"><h2>جمل جاهزة للامتحان</h2><ul class="en">${PHRASES.filter(x=>x.t===id).map(x=>`<li>${x.pre}<b>${x.key}</b>${x.post}</li>`).join('')}</ul><button id="lp">تدرب على الجمل</button></div></section>
+<div class="row"><button class="go" id="done">${S.done[id]?.v?'الدرس مكتمل، اختبر نفسك':'خلصت الدرس، اختبرني'}</button>${S.done[id]?.v?'<button id="undo">ارجع الدرس غير مكتمل</button>':''}${n?`<a class="b" href="#lesson-${n.id}">التالي:&nbsp;<bdi>${n.code}</bdi></a>`:''}</div>`;
+app.querySelectorAll('[data-oq]').forEach(b=>b.onclick=()=>{const c=b.dataset.oq;if(!S.done['o-'+c]?.v)put('done','o-'+c,{v:1});start(QS.filter(q=>q.c===c))});if(code)document.getElementById('oc-'+code)?.scrollIntoView();
+$('#lw').onclick=()=>wgo(TERMS.filter(x=>x.t===id));$('#lp').onclick=()=>wgo(PHRASES.filter(x=>x.t===id));
+$('#done').onclick=()=>{if(!S.done[id]?.v)put('done',id,{v:1});start(QS.filter(q=>q.t===t))};
+if($('#undo'))$('#undo').onclick=()=>{put('done',id,{v:0});render()}},
+cards(){const list=due();let c=list[0];
+if(!c){const fresh=CARDS.filter(x=>!S.cards[x.id]);app.innerHTML=`<h1>الكروت</h1><section class="p"><h2>مفيش كروت مستحقة دلوقتي</h2><p>الكروت بترجع لك بعد 1 ثم 3 ثم 7 ثم 16 ثم 35 يوم، حسب إجابتك.</p>${fresh.length?'<button class="go" id="more">هات 10 كروت جديدة</button>':''}</section>`;
+if(fresh.length)$('#more').onclick=()=>{fresh.slice(0,10).forEach(x=>S.cards[x.id]={b:0,due:today(),t:Date.now()});save();render()};return}
+app.innerHTML=`<div class="top"><h1>الكروت</h1><p>${list.length} مستحق</p></div><section class="kb card k-${c.t.area}" aria-live="polite"><span class="sm"><bdi>${c.t.code}</bdi></span><b>${c.q}</b><span id="ans" hidden>${c.a}</span></section><div class="row" id="act"><button class="go" id="flip">اظهر الإجابة</button></div>`;
+$('#flip').onclick=()=>{$('#ans').hidden=false;$('#act').innerHTML='<button data-g="0">نسيت</button><button data-g="1">بصعوبة</button><button class="go" data-g="2">عارفها</button>';
+$('#act').onclick=e=>{const g=e.target.dataset.g;if(!g)return;const b=S.cards[c.id]?.b||0,nb=g==='0'?0:g==='1'?Math.max(1,b):Math.min(5,b+1),x=new Date();x.setDate(x.getDate()+[0,1,3,7,16,35][nb]);
+put('cards',c.id,{b:nb,due:x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')});
+render()};$('#act button:last-child').focus()}},
+quiz(){if(sess)return ask();const w=wrong();app.innerHTML=`<h1>الأسئلة</h1><section class="g2">
+<div class="p"><h2>تدريب بالموضوع</h2><label for="top">اختار الموضوع</label><select id="top"><option value="">كل المواضيع، 10 أسئلة</option>${TOPICS.map(t=>`<option value="${t.id}">${t.code} ${t.ar}</option>`).join('')}</select><button class="go" id="s1">ابدأ</button></div>
+<div class="p"><h2>اختبار بوقت</h2><p>20 سؤال في 30 دقيقة، والإجابات تظهر في الآخر.</p><button id="s2">ابدأ الاختبار</button></div>
+<div class="p"><h2>أخطائي</h2><p>${w.length?`${w.length} سؤال محتاج تصحيح. السؤال يخرج من هنا لما تحله صح.`:'مفيش أخطاء مسجلة.'}</p><button id="s3" ${w.length?'':'disabled'}>صحّح الأخطاء</button></div></section>
+<p class="mut">الأسئلة بالإنجليزي زي لغة الامتحان، والشرح بالعربي. دي أسئلة لتثبيت الفهم، أما شكل الامتحان فتلاقيه في الأسئلة المقالية.</p>`;
+$('#s1').onclick=()=>{const v=$('#top').value;start(v?QS.filter(q=>q.t.id===v):mix(QS).slice(0,10))};$('#s2').onclick=()=>start(mix(QS).slice(0,20),30);$('#s3').onclick=()=>start(mix(w))},
+practice(id){const p=PRACTICE.find(x=>x.id===id);
+if(!p){const mk=x=>x.pts.reduce((a,b)=>a+b[0],0),dn=PRACTICE.filter(x=>S.essays[x.id]?.score!=null);
+app.innerHTML=`<div class="hd"><div><h1>أسئلة مكتوبة</h1><p>${PRACTICE.length} سؤال بأسلوب الامتحان، تغطي كل المعايير. حليت ${dn.length} منهم.</p></div>${owl()}</div>${[['x',''],...Object.entries(AREAS)].map(([a,n])=>`<section class="p"><h2>${a==='x'?'أسئلة مدمجة: كذا معيار في حالة واحدة':n}</h2>${a==='x'?'<p>زي أسئلة الامتحان، 25 درجة لكل واحد. ابدأ فيها بعد ما تخلص دروس المعايير بتاعتها.</p>':''}${PRACTICE.filter(x=>a==='x'?x.mix:!x.mix&&T[x.t[0]].area===a).map(x=>{const m=mk(x),e=S.essays[x.id];return `<div class="task"><span style="flex:1 1 240px"><b><bdi>${x.title}</bdi></b><br><span class="sm mut"><bdi>${x.topics}</bdi>، ${m} درجة، ${Math.round(m*1.95)} دقيقة</span></span>${e?.score!=null?`<span class="st ${e.score/m>=.5?'l3':'l1'}" style="margin:0">${e.score} من ${m}</span>`:''}<a class="b" href="#practice-${x.id}" aria-label="${e?'كمّل':'ابدأ'} ${x.title}">${e?'كمّل':'ابدأ'}</a></div>`}).join('')}</section>`).join('')}`;return}
+const m=p.pts.reduce((a,b)=>a+b[0],0),e=S.essays[id]||{},end=Date.now()+m*117e3;
+app.innerHTML=`<div class="top"><h1 class="en">${p.title}</h1><p class="num" id="clk" role="timer"></p></div><section class="g2"><div class="p en">${[].concat(p.body).map(x=>`<p>${x}</p>`).join('')}<p><b>Required:</b>${p.reqs?'':` ${p.req} (${m} marks)`}</p>${p.reqs?p.reqs.map((x,i)=>`<p>(${'abcd'[i]}) ${x[0]}. <b>(${x[1]} marks)</b></p>`).join(''):''}</div><div class="p"><label for="essay">إجابتك</label><textarea id="essay" style="min-height:${m>15?560:320}px">${esc(e.text)}</textarea><button class="go" id="mark">اظهر نموذج الإجابة</button></div></section><section class="p" id="key" hidden><h2>صحّح لنفسك</h2><p>علّم على كل نقطة كتبتها فعلًا.</p>${p.pts.map((x,i)=>`<label class="chk"><input type="checkbox" id="k${i}" ${e.ticks?.includes(i)?'checked':''}><span>${x[1]} <b>(${x[0]})</b></span></label>`).join('')}<p><span class="num" id="score"></span></p></section>`;
+const tick=()=>{const s=Math.round((end-Date.now())/1000),a=Math.abs(s);$('#clk').textContent=(s<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};tick();clock=setInterval(tick,1000);
+let d;const store=()=>{const ticks=p.pts.map((_,i)=>i).filter(i=>$('#k'+i).checked),shown=!$('#key').hidden,score=ticks.reduce((a,i)=>a+p.pts[i][0],0);$('#score').textContent=score+' / '+m;put('essays',id,{text:$('#essay').value,ticks,score:shown?score:(e.score??null)})};
+$('#essay').oninput=()=>{const text=$('#essay').value;S.essays[id]={...S.essays[id],text,t:Date.now()};save()};
+$('#mark').onclick=()=>{$('#key').hidden=false;clearInterval(clock);store();$('#key').scrollIntoView()};$('#key').onchange=store},
+group(){groupView()},
+words(){wordsView()},
+account(){accountView()},
+prep(id){const m=MOCKS.find(x=>x.qs.some(q=>q.id===id));return m?paper(m,m.qs.find(q=>q.id===id)):prepHome()},
+play(g){if(GAMES[g])return GAMES[g]();const bs=k=>S.set['game-'+k]?.v;
+app.innerHTML=`<div class="hd"><div><h1>ألعاب</h1><p>العب خمس دقايق بين الدروس.</p></div>${owl('happy')}</div><section class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${[['tower','a','ابني البرج','كل إجابة صح تزود دور. معاك 3 محاولات.','أعلى برج','دور'],['match','d','وصّل المعيار','اقلب الكروت ووصل رقم المعيار باسمه بأقل محاولات.','أحسن نتيجة','محاولة'],['sort','c','P/L ولا OCI؟','60 ثانية. وديّ كل بند لمكانه الصح.','أعلى نتيجة','نقطة']].map(x=>`<div class="kb k-${x[1]}">${PIC[x[1]]}<h2>${x[2]}</h2><p>${x[3]}</p><p><b>${bs(x[0])!=null?`${x[4]}: ${bs(x[0])} ${x[5]}`:'لسه ما لعبتهاش'}</b></p><a class="b go" href="#play-${x[0]}">العب</a></div>`).join('')}</section>`},
+lab(){const F=(id,l,v)=>`<div><label for="${id}">${l}</label><input id="${id}" type="number" inputmode="decimal" value="${S.set[id]?.v??v}"></div>`;
+app.innerHTML=`<h1>معمل الأرقام</h1><p>غيّر أي رقم وشوف المعالجة بتتغير إزاي.</p>
+<section class="p"><h2>Lease liability <bdi>(IFRS 16)</bdi></h2><div class="g2">${F('l-pay','الدفعة السنوية، آخر السنة',10000)}${F('l-rate','معدل الخصم %',5)}${F('l-n','عدد السنين (حتى 15)',3)}</div><div class="scroll" style="overflow-x:auto" id="lease"></div></section>
+<section class="g2"><div class="p"><h2>Goodwill <bdi>(IFRS 3)</bdi></h2>${F('g-c','Consideration بالقيمة الحالية',800)}${F('g-p','نسبة الملكية %',80)}${F('g-f','NCI بـfair value',180)}${F('g-a','Net assets بـfair value',850)}<div id="gw"></div></div>
+<div class="p"><h2>CGU impairment <bdi>(IAS 36)</bdi></h2>${F('i-g','Goodwill',200)}${F('i-a','أصل أول: carrying amount',900)}${F('i-b','أصل ثانٍ: carrying amount',300)}${F('i-r','Recoverable amount للـCGU',1000)}<div id="imp"></div></div></section>`;
+const v=i=>Math.max(0,parseFloat($('#'+i).value)||0),tb=r=>`<table>${r.map(x=>`<tr><td><bdi>${x[0]}</bdi></td><td><bdi>${x[1]}</bdi></td></tr>`).join('')}</table>`;
+const calc=()=>{const n=Math.min(15,Math.max(1,Math.round(v('l-n')))),r=v('l-rate')/100,p=v('l-pay');let b=0;for(let k=1;k<=n;k++)b+=p/(1+r)**k;const pv=b;let h='<table><tr><td>السنة</td><td>Opening</td><td>Interest</td><td>Payment</td><td>Closing</td></tr>';for(let k=1;k<=n;k++){const i=b*r,c=b+i-p;h+=`<tr><td>${k}</td><td>${f(b)}</td><td>${f(i)}</td><td>(${f(p)})</td><td>${f(Math.abs(c)<.5?0:c)}</td></tr>`;b=c}
+$('#lease').innerHTML=`<p>Lease liability الافتتاحي: <b>${f(pv)}</b>، والإهلاك السنوي للـROU: <b>${f(pv/n)}</b></p>${h}</table>`;
+const na=v('g-a'),pr=(1-Math.min(100,v('g-p'))/100)*na,g1=v('g-c')+v('g-f')-na,g2=v('g-c')+pr-na;$('#gw').innerHTML=tb([['Goodwill، NCI بـfair value',f(g1)],['NCI بالنسبة من net assets',f(pr)],['Goodwill، بطريقة النسبة',f(g2)]])+(g1<0||g2<0?'<p>الرقم السالب يعني bargain purchase: راجع القياس، وبعدها gain في P/L.</p>':'');
+const g=v('i-g'),a=v('i-a'),c=v('i-b'),loss=Math.max(0,g+a+c-v('i-r')),lg=Math.min(g,loss),rest=loss-lg,s=a+c||1;$('#imp').innerHTML=tb([['Impairment loss',f(loss)],['على goodwill',f(lg)],['على الأصل الأول',f(rest*a/s)],['على الأصل الثاني',f(rest*c/s)]])+'<p class="sm mut">الحساب يفترض إن recoverable amount لكل أصل لوحده مش معروف.</p>'};
+app.oninput=e=>{if(view()!=='lab')return;put('set',e.target.id,{v:e.target.value});calc()};calc()}
+};
+// Saved state: S.set.grp = {v:{lv,seed,i,vals,res}}; res[i] is 1 (right first time), 2 (right later) or 3 (answer shown)
+// Vocabulary: box 0 picks the meaning, box 1 picks the English, box 2+ types it. Phrases are always typed. Progress lives in S.cards.
+const WS=[...TERMS,...PHRASES],wb=x=>S.cards[x.id]?.b||0,wdue=()=>WS.filter(x=>S.cards[x.id]&&S.cards[x.id].due<=today());
+let ws=null;
+function wgo(l){l=mix(l);l.sort((a,b)=>{const p=x=>{const c=S.cards[x.id];return !c?1:c.due<=today()?0:2};return p(a)-p(b)});if(!l.length)return;ws={l:l.slice(0,12),i:0,ok:0,miss:[],n:Math.min(12,l.length)};if(view()==='words')render();else location.hash='words'}
+const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}},canSay='speechSynthesis'in window;
+const wn=s=>s.toLowerCase().replace(/[’'"]/g,'').replace(/[-–,.]/g,' ').replace(/^(the|a|an) /,'').replace(/\s+/g,' ').trim();
+const near=(a,b)=>{let d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const sayBtn=t=>canSay?`<button type="button" data-say="${esc(t)}">اسمعها</button>`:'';
+const wireSay=()=>app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+function wordsView(){if(ws)return wordAsk();const known=TERMS.filter(x=>wb(x)>2).length,kp=PHRASES.filter(x=>wb(x)>2).length,d=wdue().length,pick=S.set.wt?.v||COURSE.find(c=>c[0]>=today())?.[2][0]||TOPICS[0].id;
+const list=t=>`<section class="g2"><div class="p"><h2>المصطلحات</h2><table class="words">${TERMS.filter(x=>x.t===t).map(x=>`<tr><td class="en"><b>${x.en}</b></td><td>${x.ar}</td><td>${sayBtn(x.en)}</td></tr>`).join('')}</table></div><div class="p"><h2>جمل جاهزة للامتحان</h2><ul class="en">${PHRASES.filter(x=>x.t===t).map(x=>`<li>${x.pre}<b>${x.key}</b>${x.post}</li>`).join('')}</ul></div></section>`;
+app.innerHTML=`<div class="hd"><div><h1>المصطلحات</h1><p>${TERMS.length} مصطلح و${PHRASES.length} جملة امتحان. ثبّت ${known} مصطلح و${kp} جملة.</p></div>${owl('happy')}</div>
+<section class="g2"><div class="kb k-b"><h2>تدريب النهارده</h2><p>${d?`${d} مستحق للمراجعة.`:'مفيش مراجعة مستحقة. ابدأ بحاجة جديدة.'}</p><button class="go" id="w1">${d?'راجع المستحق':'هات 12 جديد'}</button></div><div class="kb k-d"><h2>تدريب بالموضوع</h2><label for="wt">اختار الموضوع</label><select id="wt">${TOPICS.map(t=>`<option value="${t.id}" ${t.id===pick?'selected':''}>${t.code} ${t.ar}</option>`).join('')}</select><div class="row"><button class="go" id="w2">المصطلحات</button><button id="w3">الجمل</button></div></div></section>
+<section class="p"><h2>بتتدرب إزاي</h2><ul><li>أول مرة: تختار المعنى العربي.</li><li>تاني مرة: تختار الكلمة الإنجليزي.</li><li>بعدها: تكتبها بنفسك، زي الامتحان.</li><li>الجمل: تكمّل الكلمة الأساسية في الجملة.</li></ul></section><div id="wl">${list(pick)}</div>`;
+wireSay();$('#wt').onchange=e=>{put('set','wt',{v:e.target.value});$('#wl').innerHTML=list(e.target.value);wireSay()};
+$('#w1').onclick=()=>wgo(d?wdue():WS.filter(x=>!S.cards[x.id]&&x.en).slice(0,12));$('#w2').onclick=()=>wgo(TERMS.filter(x=>x.t===$('#wt').value));$('#w3').onclick=()=>wgo(PHRASES.filter(x=>x.t===$('#wt').value))}
+function wordAsk(){const x=ws.l[ws.i];if(!x){const l=ws;ws=null;app.innerHTML=`<h1>خلصت التدريب</h1><div class="say">${owl(l.miss.length<4?'happy':'ok')}<div><p class="hook">${l.ok} من ${l.n} صح من أول مرة</p><p>${l.miss.length?'اللي غلطت فيه هيرجعلك بكرة.':'ممتاز. هترجعلك بعد كام يوم عشان تثبت.'}</p></div></div>${l.miss.length?`<section class="p"><h2>راجع دول</h2><ul>${l.miss.map(m=>m.en?`<li><b class="en">${m.en}</b>: ${m.ar}</li>`:`<li class="en">${m.pre}<b>${m.key}</b>${m.post}</li>`).join('')}</ul></section>`:''}<div class="row"><button class="go" id="wx">رجوع للمصطلحات</button></div>`;$('#wx').onclick=()=>render();return}
+const again=ws.i>=ws.n,b=wb(x),mode=x.key?'p':b===0?'a':b===1?'e':'t',ans=x.key||x.en,k=T[x.t].area;
+const opts=()=>{const f=mode==='a'?'ar':'en',o=mix(TERMS.filter(y=>y.t===x.t&&y.id!==x.id&&y[f]!==x[f])).slice(0,3);return mix([x,...o]).map(y=>`<button class="${f}" data-o="${y.id}" ${f==='en'?'dir="ltr"':''}>${y[f]}</button>`).join('')};
+app.innerHTML=`<div class="top"><h1>المصطلحات</h1><p>${again?'إعادة':`${ws.i+1} من ${ws.n}`}</p></div><section class="kb k-${k}" style="gap:16px"><p class="sm"><bdi>${T[x.t].code}</bdi> ${{p:'كمّل الكلمة الناقصة',a:'اختار المعنى',e:'اختار الكلمة الإنجليزي',t:'اكتب المصطلح بالإنجليزي'}[mode]}</p><p style="font-size:22px;line-height:1.5" ${mode==='p'||mode==='a'?'class="en"':''}>${mode==='p'?`${x.pre}<b>${ans[0]}${'_'.repeat(Math.max(1,Math.min(ans.length-1,10)))}</b>${x.post}`:mode==='a'?`<b>${x.en}</b>`:`<b>${x.ar}</b>`}</p>
+${mode==='a'||mode==='e'?`<div class="g2" id="wo" style="gap:10px">${opts()}</div>`:`<form id="wf" class="row"><label for="wi" class="sr">إجابتك</label><input id="wi" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1 1 200px"><button class="go">صحّح</button></form>`}<div id="wr" role="status"></div></section><div class="row"><button id="wq">إنهاء التدريب</button></div>`;
+$('#wq').onclick=()=>{ws=null;render()};
+const done=(ok,note)=>{const nb=ok?Math.min(5,b+1):0,z=new Date();z.setDate(z.getDate()+[1,1,3,7,16,35][nb]);if(!again){put('cards',x.id,{b:nb,due:iso(z)});if(ok)ws.ok++;else{ws.miss.push(x);ws.l.push(x)}}else if(!ok)ws.l.push(x);
+app.querySelectorAll('#wo button').forEach(e=>{e.disabled=true;if(e.dataset.o===x.id)e.style.borderColor='var(--ok)',e.style.borderWidth='3px'});if($('#wi')){$('#wi').disabled=true;$('#wf .go').hidden=true}
+$('#wr').innerHTML=`<p><b>${ok?'صح':'مش صح'}</b>${note?`. ${note}`:''}</p><p>${x.key?`<span class="en" style="display:block">${x.pre}<b>${x.key}</b>${x.post}</span>`:`<b><bdi>${x.en}</bdi></b>: ${x.ar}`}</p><div class="row"><button class="go" id="wn">التالي</button>${sayBtn(x.key?x.pre+x.key+x.post:x.en)}</div>`;wireSay();$('#wn').onclick=()=>{ws.i++;render()};$('#wn').focus()};
+if($('#wo'))$('#wo').onclick=e=>{const o=e.target.closest('[data-o]');if(o)done(o.dataset.o===x.id)};
+else{$('#wi').focus();$('#wf').onsubmit=e=>{e.preventDefault();const v=wn($('#wi').value),a=wn(ans);if(!v)return;const d=near(v,a);done(d===0||a.length>5&&d===1,d===1&&a.length>5?`راجع الإملاء: كتبت <bdi>${esc(v)}</bdi>`:d?`كتبت <bdi>${esc(v)}</bdi>`:'')}}}
+function groupView(){const g=S.set.grp?.v,go=(k,lv)=>{put('set','grp',{v:{k,lv,seed:Math.floor(Math.random()*1e9),i:0,vals:{},res:[],miss:0}});render();scrollTo(0,0)};
+if(!g?.lv){app.innerHTML=`<div class="hd"><div><h1>مدرب التجميع</h1><p>السؤال الأول في الامتحان خطوة خطوة، وكل مرة بأرقام جديدة.</p></div>${owl('happy')}</div>${Object.entries(KIND).map(([k,K])=>`<h2>${K.n}</h2><section class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:14px">${[1,2,3].map(l=>{const x=S.set[K.key+l]?.v,z=K.L[l];return `<div class="kb k-${z[2]}"><h3>${l}. ${z[0]}</h3><p>${z[1]}</p><p><b>${x?`حالات خلصتها: ${x.n}. أحسن نتيجة: ${x.best} من ${k==='pl'&&l<3?4:5} خطوات صح من أول مرة`:'لسه ما جربتهاش'}</b></p><button class="go" data-k="${k}" data-lv="${l}">ابدأ حالة</button></div>`}).join('')}</section>`).join('')}<section class="p"><h2>إزاي تستخدمه</h2><ul><li>اكتب شغلك على ورقة أو spreadsheet، وبعدها حط الرقم في الخانة.</li><li>لو الرقم غلط، المدرب بيقولك غالبًا نسيت إيه.</li><li>لما تجيب كل الخطوات صح من أول مرة مرتين في مستوى، اطلع للي بعده.</li></ul><p><a href="#lesson-ifrs10" style="color:var(--red)">راجع درس IFRS 10 الأول</a></p></section>`;
+app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>go(b.dataset.k,+b.dataset.lv));return}
+const K=KIND[g.k]||KIND.bs,kk=KIND[g.k]?g.k:'bs',c=K.c(g.lv,g.seed),st=K.s(c),end=g.i>=st.length,keep=()=>put('set','grp',{v:g}),first=g.res.filter(x=>x===1).length;
+const sfp=()=>K.r(c).map(r=>`<tr ${r[2]?'class="tot"':''}><td>${r[0]}</td><td>${g1(c.P[r[1]])}</td><td>${g1(c.S[r[1]])}</td></tr>`).join('');
+const work=s=>s.w?`<table class="fin en">${s.w.length&&s.w[0].length===3&&s.w[0][0]?'<tr><th></th><th>Acquisition</th><th>Now</th></tr>':''}${s.w.map((r,i)=>r[0]===''?`<tr>${r.map(v=>`<th>${v}</th>`).join('')}</tr>`:`<tr ${/^(Total|Operating profit|Profit for the year|Net assets|Goodwill(?! impairment)|NCI now|Group ret|Consideration)/.test(r[0])&&r[0]!=='Net assets at acquisition'?'class="tot"':''}><td>${r[0].replace(/\^(\d)/,'<sup>$1</sup>')}</td>${r.slice(1).map(v=>`<td>${v===''||v===0?'':g1(v)}</td>`).join('')}</tr>`).join('')}</table>`:groupFinal(c);
+const lab=x=>['','صح من أول مرة','صح بعد محاولة','شفت الحل'][x],cls=x=>['','l3','l1','l0'][x];
+app.innerHTML=`<div class="top"><div><h1>مدرب التجميع</h1><p>${K.n}، المستوى ${g.lv}: ${K.L[g.lv][0]}. المبالغ بالألف دولار.</p></div><button id="gx">${end?'المستويات':'سيب الحالة دي'}</button></div>
+<section class="g2"><div class="p en"><h2>The case</h2><p class="mut">All amounts are in $000 except share prices.</p><ul>${K.x(c).map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="p"><h2 class="en">${K.h}</h2><table class="fin en"><tr><th></th><th>P</th><th>S</th></tr>${sfp()}</table></div></section>
+${st.map((s,i)=>i<g.i?`<details class="p" ${i===g.i-1?'open':''}><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px"><b class="en">${i+1}. ${s.t}</b><span class="st ${cls(g.res[i])}">${lab(g.res[i])}</span></summary>${work(s)}</details>`:i===g.i?`<section class="kb k-${K.L[g.lv][2]}" id="now"><h2 class="en">${i+1}. ${s.t}</h2><p>${s.tip}</p><form id="gf" class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))">${s.f.map(f=>`<div><label for="g-${f[0]}" class="en">${f[1]}</label><input id="g-${f[0]}" inputmode="decimal" autocomplete="off" dir="ltr" value="${esc(g.vals[f[0]])}"><p class="sm" id="m-${f[0]}" role="status"></p></div>`).join('')}</form><div class="row"><button class="go" id="gc" form="gf">صحّح الخطوة</button><button id="gs">اعرض الحل</button></div></section>`:'').join('')}
+${end?`${K.fin?`<section class="p"><h2 class="en">Consolidated statement</h2>${K.fin(c)}</section>`:''}<div class="say">${owl(first>=st.length-1?'happy':'ok')}<div><p class="hook">${first} من ${st.length} خطوات صح من أول مرة</p>${K.end(c)}</div></div><div class="row"><button class="go" id="gn">حالة جديدة بنفس المستوى</button>${g.lv<3?'<button id="gu">المستوى اللي بعده</button>':''}</div>`:''}`;
+$('#gx').onclick=()=>{put('set','grp',{v:{}});render();scrollTo(0,0)};
+if(end){$('#gn').onclick=()=>go(kk,g.lv);if($('#gu'))$('#gu').onclick=()=>go(kk,g.lv+1);return}
+const s=st[g.i],num=v=>{v=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,$\s٬]/g,'').replace('٫','.');const p=/^\((.*)\)$/.exec(v);if(p)v='-'+p[1];return v===''||isNaN(v)?NaN:+v};
+const next=r=>{g.res[g.i]=r;g.i++;g.miss=0;if(g.i>=st.length){const k=K.key+g.lv,x=S.set[k]?.v||{n:0,best:0};put('set',k,{v:{n:x.n+1,best:Math.max(x.best,g.res.filter(y=>y===1).length)}})}keep();render();const n=$('#now')||$('.say');n.scrollIntoView({block:'start'});$('#now input')?.focus({preventScroll:true})};
+$('#gf').oninput=e=>{g.vals[e.target.id.slice(2)]=e.target.value;keep()};
+$('#gf').onsubmit=e=>{e.preventDefault();let ok=true,blank=false;s.f.forEach(f=>{const el=$('#g-'+f[0]),v=num(el.value),good=Math.abs(v-f[2])<=1.01,m=$('#m-'+f[0]);el.setAttribute('aria-invalid',!good);if(isNaN(v)){blank=true;m.textContent='اكتب رقم.'}else if(good)m.textContent='صح.';else{ok=false;const h=f[3].find(x=>Math.abs(x[0]-v)<=1.01&&Math.abs(x[0]-f[2])>1.01);m.textContent=h?h[1]:'الرقم مش مظبوط. راجع الخطوات واحدة واحدة.'}});if(!ok){g.miss=1;keep()}if(ok&&!blank)next(g.miss?2:1)};
+$('#gs').onclick=()=>next(3)}
+const MIN=195*6e4,st=m=>S.set['mock-'+m.id]?.v||{},running=m=>{const x=st(m);return !!x.start&&!x.end&&Date.now()-x.start<MIN};
+const total=(m,ids)=>m.qs.filter(q=>!ids||ids.includes(q.id)).reduce((a,q)=>a+(S.essays[q.id]?.score||0),0);
+const hms=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function prepHome(){const lk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener" style="color:var(--red)">${t}</a>`;
+app.innerHTML=`<div class="hd"><h1>التجهيز للامتحان</h1>${owl()}</div>
+<section class="p"><h2>شكل الامتحان: 4 أسئلة إجبارية، 100 درجة</h2><table class="parts">${[['السؤال الأول','قوائم مالية مجمعة','45 دقيقة'],['السؤال التاني','معالجة معاملات، وفيه لحد 5 درجات أخلاقيات','45 دقيقة'],['السؤال التالت','غالبًا معيار واحد بعمق','45 دقيقة'],['السؤال الرابع','ردود على استفسارات زميل أو مدير','45 دقيقة'],['وقت باقي','قراءة ومراجعة','15 دقيقة']].map(x=>`<tr><td><b>${x[0]}</b><br><span class="mut">${x[1]}</span></td><td>${x[2]}</td></tr>`).join('')}</table></section>
+<section class="g2">${MOCKS.map((m,i)=>{const x=st(m),on=running(m),done=x.start&&!on;return `<div class="kb ${i?'k-e':'k-a'}"><h2>${m.name}</h2>${m.qs.map(q=>`<p class="en"><a href="#prep-${q.id}" >Q${q.q}. ${q.title}</a></p>`).join('')}<p><b>${on?'الامتحان شغال دلوقتي':done?`نتيجتك: ${total(m)} من 100. النجاح من 50.`:'تقدر تحل سؤال لوحده، أو الامتحان كله بالوقت.'}</b></p><div class="row">${on?`<a class="b go" href="#prep-${m.qs[0].id}">كمّل الامتحان</a>`:`<button class="go" data-start="${m.id}">${done?'ابدأ من جديد':'ابدأ بالوقت'}</button>`}</div><p class="sm" data-warn="${m.id}" role="status"></p></div>`}).join('')}</section>
+<section class="g2"><div class="kb k-c"><h2>أسئلة مكتوبة</h2><p>${PRACTICE.length} سؤال أقصر، بنموذج درجات، على كل المعايير.</p><a class="b go" href="#practice">اختار سؤال</a></div><div class="kb k-d"><h2>مدرب التجميع</h2><p>السؤال الأول خطوة خطوة، بأرقام جديدة كل مرة.</p><a class="b go" href="#group">ابدأ</a></div></section>
+<section class="p"><h2>امتحانات ACCA الرسمية</h2><p>حل الورقة من موقع ACCA، وسجل درجة كل سؤال من 25 هنا. الأوراق القديمة لا تتحدث مع تغير المعايير، فخد بالك من IFRS 18 بالذات.</p>
+<p>${lk('https://www.accaglobal.com/cis/ru/student/exam-support-resources/dipifr-learning-resources/cbe-past-exams.html','أوراق يونيو 2024 لحد يونيو 2026')} (الصفحة نفسها بالروسي)<br>${lk('https://www.accaglobal.com/ie/en/student/exam-support-resources/dipifr-study-resources/past-exam-papers.html','الأوراق الأقدم بالإنجليزي')}<br>${lk('https://www.accaglobal.com/gb/en/student/exam-support-resources/dipifr-study-resources/examiners-reports.html','صفحة إرشادات المصححين')}</p>
+${SITTINGS.map(x=>`<div class="sit" style="border-top:1px solid var(--ln);padding-top:14px"><h3>${x[1]} <span class="mut" id="sum-${x[0]}"></span></h3>${x[3]?`<p>${x[3]}</p>`:''}<p>${x[2].map(l=>lk(l[1].replace(/'/g,'%27'),l[0])).join('، ')}</p><div class="four">${[1,2,3,4].map(n=>`<label for="of-${x[0]}-${n}">س${n}<input id="of-${x[0]}-${n}" type="number" min="0" max="25" step="0.5" inputmode="decimal" value="${esc(S.set['of-'+x[0]+'-'+n]?.v)}"></label>`).join('')}</div></div>`).join('')}</section>
+<section class="p warn">${owl("sad")}<h2>أخطاء بيكررها المصححون في تقاريرهم</h2><ul><li>كتابة كل اللي تعرفه عن المعيار من غير تطبيق على الحالة. دي ما بتاخدش درجات.</li><li>حساب الرقم صح من غير ذكر مكانه في القوائم المالية.</li><li>إعادة كتابة مبادئ الأخلاقيات من غير ربطها بالسيناريو.</li><li>إجابة من غير workings في السؤال الأول، فتضيع الدرجات الجزئية.</li></ul></section>`;
+const sums=()=>SITTINGS.forEach(x=>{const v=[1,2,3,4].map(n=>S.set['of-'+x[0]+'-'+n]?.v).filter(v=>v!==''&&v!=null);$('#sum-'+x[0]).textContent=v.length?`${v.reduce((a,b)=>a+ +b,0)} من ${v.length*25}`:''});sums();
+app.querySelectorAll('.four input').forEach(e=>e.onchange=()=>{if(e.value!=='')e.value=Math.min(25,Math.max(0,+e.value||0));put('set',e.id,{v:e.value});sums()});
+app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const m=MOCKS.find(x=>x.id===b.dataset.start),used=m.qs.some(q=>S.essays[q.id]);if(used&&!b.dataset.sure){b.dataset.sure=1;b.textContent='أكيد، امسح وابدأ';$(`[data-warn="${m.id}"]`).textContent='البدء هيمسح إجاباتك ودرجاتك السابقة في الامتحان ده.';return}
+m.qs.forEach(q=>put('essays',q.id,{text:'',cells:{},ticks:[],score:null}));put('set','mock-'+m.id,{v:{start:Date.now()}});location.hash='prep-'+m.qs[0].id})}
+// Small spreadsheet: + - * / ( ), cell references, SUM(A1:A9), 10%
+function evalCell(ref,cells,seen=[]){const raw=String(cells[ref]??'').trim();if(raw[0]!=='='){if(!raw)return 0;const neg=/^\(.*\)$/.test(raw),n=parseFloat(raw.replace(/[(),$\s]/g,''));return isNaN(n)?0:neg?-n:n}
+if(seen.includes(ref))throw 0;const on=[...seen,ref],tk=raw.slice(1).toUpperCase().match(/SUM|[A-F]\d+|\d*\.?\d+|[-+*\/():%^]/g)||[];if(tk.join('')!==raw.slice(1).toUpperCase().replace(/[\s,]/g,''))throw 0;let i=0;
+const need=c=>{if(tk[i++]!==c)throw 0},cell=/^[A-F]\d+$/;
+const atom=()=>{const t=tk[i++];let v;if(t==='-')return -atom();if(t==='+')return atom();if(t==='('){v=sum();need(')')}else if(t==='SUM'){need('(');const a=tk[i++];need(':');const b=tk[i++];need(')');if(!cell.test(a)||!cell.test(b))throw 0;v=0;for(let c=a.charCodeAt(0);c<=b.charCodeAt(0);c++)for(let r=+a.slice(1);r<=Math.min(99,+b.slice(1));r++)v+=evalCell(String.fromCharCode(c)+r,cells,on)}else if(cell.test(t))v=evalCell(t,cells,on);else if(/^[\d.]+$/.test(t))v=+t;else throw 0;while(tk[i]==='%'){i++;v/=100}return v};
+const pow=()=>{const v=atom();if(tk[i]==='^'){i++;return v**pow()}return v},prod=()=>{let v=pow();while(tk[i]==='*'||tk[i]==='/')v=tk[i++]==='*'?v*pow():v/pow();return v},sum=()=>{let v=prod();while(tk[i]==='+'||tk[i]==='-')v=tk[i++]==='+'?v+prod():v-prod();return v};
+const v=sum();if(i<tk.length||!isFinite(v))throw 0;return v}
+const showCell=(k,c)=>{const v=c[k]??'';if(String(v).trim()[0]!=='=')return v;try{return (Math.round(evalCell(k,c)*100)/100).toLocaleString('en-US')}catch{return 'خطأ'}};
+function paper(m,q){const e=S.essays[q.id]||{},cells={...e.cells},on=running(m),COLS='ABCDEF'.split(''),mx=25,x=st(m);
+app.innerHTML=`<div class="top"><h1 class="en">Question ${q.q}</h1><p>${on?'باقي من الامتحان':'وقت السؤال'} <span class="num" id="clk" role="timer"></span></p></div>
+<div class="row qnav">${m.qs.map(k=>`<a class="b" href="#prep-${k.id}" ${k===q?'aria-current="page"':''}>Q${k.q}${S.essays[k.id]?.score!=null?`: ${S.essays[k.id].score}`:''}</a>`).join('')}</div>
+<section class="p en"><h2>${q.title}</h2>${q.body.length&&q.tbl?`<h3>${q.tbl[0]}</h3><table class="fin"><tr>${q.tbl[1].map(h=>`<th>${h}</th>`).join('')}</tr>${q.tbl[2].map(r=>`<tr class="${/^(Total|Gross|Operating|Profit)/.test(r[0])?'tot':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`:''}${q.body.map(b=>`<p>${b}</p>`).join('')}<h3>Required</h3>${q.req.map((r,i)=>`<p>${q.req.length>1?`(${q.q===4?i+1:'abc'[i]||'d'}) `:''}${r[0]} <b>(${r[1]} marks)</b></p>`).join('')}</section>
+<section class="p"><label for="essay">الإجابة المكتوبة</label><textarea id="essay">${esc(e.text)}</textarea><h3>Spreadsheet للحسابات</h3><p class="sm mut">اكتب معادلات زي <bdi>=B1+B2</bdi> أو <bdi>=SUM(B1:B5)</bdi> أو <bdi>=B1*9/12</bdi>. في الامتحان خلي الشرح في الإجابة المكتوبة، والحساب هنا.</p><div style="overflow-x:auto" dir="ltr"><table class="sheet"><tr><th></th>${COLS.map(c=>`<th>${c}</th>`).join('')}</tr>${Array.from({length:30},(_,r)=>`<tr><th>${r+1}</th>${COLS.map(c=>`<td><input data-c="${c}${r+1}" aria-label="${c}${r+1}" value="${esc(showCell(c+(r+1),cells))}"></td>`).join('')}</tr>`).join('')}</table></div></section>
+<div class="row">${on?'<button class="go" id="end">سلّم الامتحان كله</button><span class="mut" id="endmsg" role="status">نموذج الإجابة يظهر بعد التسليم.</span>':'<button class="go" id="mark">اظهر نموذج الإجابة</button>'}<a class="b" href="#prep">كل الامتحانات</a></div>
+<section class="p" id="key" hidden><h2>صحّح لنفسك</h2><p>علّم على البند لو كتبته وطبقته على الحالة. لو عندك جزء منه بس، سيبه من غير علامة.</p>${q.pts.map((k,i)=>`<label class="chk"><input type="checkbox" id="k${i}" ${e.ticks?.includes(i)?'checked':''}><span>${k[1]} <b>(${k[0]})</b></span></label>`).join('')}<p><span class="num" id="score"></span></p></section>`;
+const keep=n=>{S.essays[q.id]={text:$('#essay').value,cells:{...cells},ticks:S.essays[q.id]?.ticks||[],score:S.essays[q.id]?.score??null,...n,t:Date.now()};save()};
+$('#essay').oninput=()=>keep();
+const inp=[...app.querySelectorAll('[data-c]')],redraw=()=>inp.forEach(i=>{if(i!==document.activeElement)i.value=showCell(i.dataset.c,cells)});
+inp.forEach(i=>{i.onfocus=()=>i.value=cells[i.dataset.c]??'';i.oninput=()=>{if(i.value==='')delete cells[i.dataset.c];else cells[i.dataset.c]=i.value;keep()};i.onblur=()=>{i.value=showCell(i.dataset.c,cells);redraw()};i.onkeydown=ev=>{const d={Enter:1,ArrowDown:1,ArrowUp:-1}[ev.key];if(!d)return;const n=app.querySelector(`[data-c="${i.dataset.c[0]}${+i.dataset.c.slice(1)+d}"]`);if(n){ev.preventDefault();n.focus()}}});
+const mark=()=>{const ticks=q.pts.map((_,i)=>i).filter(i=>$('#k'+i).checked),score=ticks.reduce((a,i)=>a+q.pts[i][0],0);$('#score').textContent=score+' / '+mx;put('essays',q.id,{text:$('#essay').value,cells:{...cells},ticks,score})};
+$('#key').onchange=mark;const reveal=()=>{$('#key').hidden=false;mark()};
+if(!on&&(e.score!=null||x.start)){$('#key').hidden=false;$('#score').textContent=(e.score||0)+' / '+mx}
+if($('#mark'))$('#mark').onclick=()=>{clearInterval(clock);reveal();$('#key').scrollIntoView()};
+if($('#end'))$('#end').onclick=ev=>{const b=ev.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='أكيد، سلّم';$('#endmsg').textContent='بعد التسليم مش هترجع للوقت.';return}put('set','mock-'+m.id,{v:{...x,end:Date.now()}});render();scrollTo(0,0)};
+const t0=Date.now(),tick=()=>{if(on){const l=x.start+MIN-Date.now();$('#clk').textContent=hms(l);if(l<=0){clearInterval(clock);render()}}else{const l=t0+45*6e4-Date.now();$('#clk').textContent=(l<0?'+':'')+hms(Math.abs(l))}};
+if(on||$('#key').hidden){clock=setInterval(tick,1000);tick()}else $('#clk').textContent='انتهى'}
+const best=(k,v,low)=>{const b=S.set['game-'+k]?.v,n=b==null||(low?v<b:v>b);if(n)put('set','game-'+k,{v});return n};
+const over=(t,mood,again)=>{app.innerHTML=`<div class="hd"><div><h1>${t}</h1></div>${owl(mood)}</div><div class="row"><button class="go" id="ag">العب تاني</button><a class="b" href="#play">كل الألعاب</a></div>`;$('#ag').onclick=again;$('#ag').focus()};
+const GAMES={
+tower(){let h=0,life=3,deck=mix(QS),mood='ok',msg='جاوب صح عشان تزود دور.';const C=['#8db8ff','#7fd9b8','#ffb38a','#c9adff','#ff9dbf'];
+const step=()=>{if(!life||!deck.length){const n=best('tower',h);return over(`برجك وصل ${h} دور${n&&h?'. رقم قياسي جديد':''}`,h>4?'happy':'ok',GAMES.tower)}const q=deck.pop(),o=mix(q.o);
+app.innerHTML=`<div class="top"><h1>ابني البرج</h1><p><b>${h}</b> دور، باقي <b>${life}</b> ${life===1?'محاولة':'محاولات'}</p></div><section class="tower"><div class="p"><p class="en"><b>${esc(q.s)}</b></p><div id="o">${o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div><p id="fb" role="status">${msg}</p></div><div class="sky">${Array.from({length:Math.min(h,13)},(_,i)=>`<i style="--f:${C[(h-Math.min(h,13)+i)%5]}"></i>`).join('')}${owl(mood)}</div></section>`;
+$('#o').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=o[b.dataset.i]===q.ok;ans(q.id,ok);app.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(o[i]===q.ok)x.classList.add('y')});if(!ok)b.classList.add('n');ok?h++:life--;mood=ok?'happy':'sad';msg='';$('#fb').innerHTML=`<b>${ok?'صح، زاد دور.':'مش صح.'}</b> ${q.why}<br><button class="go" id="nx" style="margin-top:10px">كمّل</button>`;$('#nx').onclick=step;$('#nx').focus()}};step()},
+match(){const ts=mix(TOPICS).slice(0,6),cs=mix(ts.flatMap(t=>[{k:t.id,x:t.code},{k:t.id,x:t.name}]));let open=[],hit=0,n=0,lock=false;
+app.innerHTML=`<div class="top"><h1>وصّل المعيار</h1><p role="status"><b id="n">0</b> محاولة</p></div><div class="mem">${cs.map((_,i)=>`<button data-i="${i}" aria-label="كارت ${i+1} مقفول">؟</button>`).join('')}</div>`;const bs=[...app.querySelectorAll('.mem button')];
+bs.forEach((b,i)=>b.onclick=()=>{if(lock||open.includes(i)||b.classList.contains('hit'))return;b.textContent=cs[i].x;b.setAttribute('aria-label',cs[i].x);b.classList.add('up');open.push(i);if(open.length<2)return;$('#n').textContent=++n;const [p,q]=open;
+if(cs[p].k===cs[q].k){[p,q].forEach(k=>bs[k].classList.add('hit'));open=[];if(++hit===6){const r=best('match',n,true);lock=true;clock=setTimeout(()=>over(`خلصتها في ${n} محاولة${r?'. أحسن نتيجة ليك':''}`,'happy',GAMES.match),700)}}
+else{lock=true;clock=setTimeout(()=>{[p,q].forEach(k=>{bs[k].classList.remove('up');bs[k].textContent='؟';bs[k].setAttribute('aria-label',`كارت ${k+1} مقفول`)});open=[];lock=false},1100)}})},
+sort(){clearInterval(clock);let pts=0,deck=mix(SORT),cur,end=Date.now()+6e4;app.innerHTML=`<div class="top"><h1>P/L ولا OCI؟</h1><p><span class="num" id="clk" role="timer">60</span></p></div><section class="kb k-c" style="text-align:center"><p class="hook en" style="text-align:center" id="it"></p><div class="row"><button class="big" data-v="0">P/L</button><button class="big" data-v="1">OCI</button></div></section><div class="say"><span id="ow">${owl()}</span><p id="fb" role="status">الصح نقطة، والغلط ينقص نقطة.</p></div><p>نقطك: <b id="pt">0</b></p>`;
+const nx=()=>{if(!deck.length)deck=mix(SORT);cur=deck.pop();$('#it').textContent=cur[0]};nx();
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.v===cur[1];pts=Math.max(0,pts+(ok?1:-1));$('#pt').textContent=pts;$('#ow').innerHTML=owl(ok?'happy':'sad');$('#fb').textContent=`${ok?'صح.':'مش صح.'} ${cur[0]}: ${cur[1]?'OCI':'P/L'}. ${cur[2]}`;nx()});
+clock=setInterval(()=>{const l=Math.ceil((end-Date.now())/1000);if(l>0)return $('#clk').textContent=l;clearInterval(clock);const r=best('sort',pts);over(`جمعت ${pts} نقطة${r&&pts?'. رقم قياسي جديد':''}`,pts>7?'happy':'ok',GAMES.sort)},250)}
+};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(list,min){if(!list.length)return;sess={ids:list.map(q=>q.id),i:0,ans:{},opts:Object.fromEntries(list.map(q=>[q.id,mix(q.o)])),end:min?Date.now()+min*6e4:0};if(view()==='quiz')render();else location.hash='quiz'}
+function ask(){const n=sess.ids.length;if(sess.i>=n)return result();const q=Q[sess.ids[sess.i]],exam=!!sess.end,given=sess.ans[q.id];
+app.innerHTML=`<div class="top"><h1>سؤال ${sess.i+1} من ${n}</h1>${exam?'<p class="num" id="clk" role="timer"></p>':`<p><bdi>${q.t.code}</bdi></p>`}</div><div class="bar"><i style="width:${100*sess.i/n}%"></i></div><section class="p"><p class="en" style="font-size:19px"><b>${esc(q.s)}</b></p><div id="opts">${sess.opts[q.id].map((o,i)=>`<button class="opt ${given&&!exam?(o===q.ok?'y':o===given?'n':''):''}" data-i="${i}" ${given&&!exam?'disabled':''}>${esc(o)}</button>`).join('')}</div>${given&&!exam?`<div class="say">${owl(given===q.ok?"happy":"sad")}<p role="status"><b>${given===q.ok?'صح.':'مش صح.'}</b> ${q.why}</p></div><button class="go" id="nx">${sess.i+1<n?'السؤال التالي':'شوف النتيجة'}</button>`:''}</section><button id="stop">${exam?'سلّم الاختبار':'إنهاء'}</button>`;
+$('#opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const o=sess.opts[q.id][b.dataset.i];sess.ans[q.id]=o;ans(q.id,o===q.ok);if(exam)sess.i++;render()};
+if($('#nx')){$('#nx').onclick=()=>{sess.i++;render()};$('#nx').focus()}$('#stop').onclick=()=>{sess.i=n;render()};
+if(exam){const tick=()=>{const s=Math.max(0,Math.round((sess.end-Date.now())/1000));$('#clk').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){sess.i=n;render()}};clock=setInterval(tick,1000);tick()}}
+function result(){const qs=sess.ids.map(i=>Q[i]),ok=qs.filter(q=>sess.ans[q.id]===q.ok).length,exam=!!sess.end,bad=qs.filter(q=>sess.ans[q.id]!==q.ok&&(exam||sess.ans[q.id])),n=exam?qs.length:Object.keys(sess.ans).length;sess=null;
+app.innerHTML=`<div class="hd"><div><h1>النتيجة</h1><p class="num">${ok} / ${n}</p></div>${owl(n&&ok/n<.5?"sad":"happy")}</div>${bad.length?`<section class="p"><h2>راجع دول</h2>${bad.map(q=>`<div style="border-top:1px solid var(--ln);padding-top:12px"><p class="en">${esc(q.s)}</p><p class="en"><b>${esc(q.ok)}</b></p><p>${q.why} <a href="#lesson-${q.t.id}" style="color:var(--red)">افتح درس <bdi>${q.t.code}</bdi></a></p></div>`).join('')}</section>`:n?'<p>كله صح.</p>':''}<div class="row"><button class="go" id="again">جولة جديدة</button><a class="b" href="#home">خريطة المنهج</a></div>`;$('#again').onclick=render}
+function render(){clearInterval(clock);if(ACC){$('#acc').hidden=false;$('#acc').textContent=me?me.name||'حسابي':'دخول'}const h=view(),k=h.indexOf('-'),r=k<0?h:h.slice(0,k),a=k<0?'':h.slice(k+1),v=V[r]?r:'home';
+$('#nav').innerHTML=NAV.map(([i,n])=>`<a href="#${i}" ${i===v||i==='path'&&v==='lesson'?'aria-current="page"':''}>${n}</a>`).join('');const cur=$('#nav [aria-current]');if(cur)$('#nav').scrollLeft+=cur.getBoundingClientRect().left-$('#nav').getBoundingClientRect().left-20;V[v](a)}
+addEventListener('hashchange',()=>{scrollTo(0,0);render();app.focus({preventScroll:true})});
+addEventListener('claude:export',e=>{if($('#list'))e.detail.setRows('#list',TOPICS.map(t=>({المعيار:t.code,الموضوع:t.ar,الإتقان:mastery(t)+'%'})))});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({sess}));
+const boot=d=>{if(d?.sess)sess=d.sess;render();if(ACC)ACC.on(account);else if(window.claude?.use)connect()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
