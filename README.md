@@ -9,7 +9,7 @@ Independent study material, not affiliated with ACCA.
 1. **GitHub Pages:** make the repository public (free plans need this), then repository Settings, Pages, Source: "GitHub Actions".
 2. **Firebase project** (console.firebase.google.com, free Spark plan):
    - Add a web app and copy its config into `standalone/config.js`.
-   - Authentication: enable "Email/Password" and "Google". Under Settings, Authorized domains, add the site's domain (`<user>.github.io`).
+   - Authentication: enable "Email/Password". "Google" is optional: it shows your support email to people who sign in, and needs `GOOGLE_SIGNIN = true` in `standalone/config.js`. Under Settings, Authorized domains, add the site's domain (`<user>.github.io`).
    - Firestore Database: create it in production mode, then paste `standalone/firestore.rules` under Rules and publish.
 
 Until `standalone/config.js` is filled in, the site works without accounts and keeps progress on the device. Progress moves between devices with the code on the account page.
