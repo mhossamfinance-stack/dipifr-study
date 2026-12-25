@@ -23,7 +23,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 ## Files
 
 - `content.js`, `syl1-3.js`: lessons, cards, multiple-choice questions, plan dates
-- `write.js`, `mixed.js`: written questions. `exam.js`, `exam2.js`: mock exams
+- `write.js`, `mixed.js`, `write2.js`: written questions (append new ones at the end of `write2.js`). `exam.js`, `exam2.js`: mock exams
 - `words.js`: terms and exam phrases. `words2.js`: a plain explanation of each term and the Arabic of each phrase, in the same order
 - `zero1.js`, `zero2.js`, `zero3.js`: from-zero explanation of every syllabus item
 - `marker.js`: prompts and checks for marking written answers with Claude
