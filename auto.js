@@ -10,7 +10,15 @@ const GRP={};SYN.forEach((g,i)=>g.forEach(x=>GRP[x]='#'+i));
 const canon=w=>{const s=stem(w);if(GRP[w])return GRP[w];if(GRP[s])return GRP[s];for(const k in GRP)if(k.length>4&&s.length>4&&(s.startsWith(k)||k.startsWith(s)))return GRP[k];return s};
 const low=t=>{let x=' '+String(t).replace(/<[^>]+>/g,' ').replace(/&\w+;/g,' ').toLowerCase().replace(/[’‘]/g,"'")+' ';for(const [a,b] of PH)x=x.replace(a,b);return x};
 const toks=t=>[...low(t).matchAll(/[a-z]+/g)].map(m=>m[0]).filter(w=>w.length>1&&!STOP.has(w)).map(canon);
-const negs=t=>[...low(t).matchAll(/\b(not|no|never|neither|nor|without|none|exclud\w+)\b/g)].length>0;
+// Which key words does each clause deny? "not", "no" and similar words reach a few words forward, up to the next clause
+const NEG=/^(not|no|never|neither|nor|without|none)$/;
+// "probable benefits cannot be shown" and "benefits are not probable" say the same
+const COND=new Set(['probable','reliable','reliably','certain','feasible'].map(canon));
+const pol=t=>{const P={},W=low(t).replace(/not only|no longer than|no later than|no matter|whether or not/g,' ');for(const c of W.split(/[.;:,()]|\b(?:because|so|but|although|however|therefore|since|if|unless|until|and|which|as)\b/)){let n=0;const any=/\b(not|no|never|neither|nor|without)\b/.test(c);for(const m of c.matchAll(/[a-z]+/g)){const w=m[0];if(NEG.test(w)){n=w==='no'?5:7;continue}if(n)n--;if(w.length<2||STOP.has(w))continue;const k=canon(w);(P[k]=P[k]||[0,0])[n||any&&COND.has(k)?1:0]++}}return P};
+// Share of the matched words whose sense is the opposite in the answer
+// These words carry the decision, so one denied decision is enough
+const ACT=new Set('recognised capitalised expensed derecognised impaired depreciated amortised disclosed adjusting eliminated suspended excluded attributable probable control identifiable separate distinct deductible credited charged reversed retranslated remeasured restated consolidated reclassified qualifies satisfied transferred met allowed permitted required applies liability asset provision reduced increased'.split(' ').map(canon));
+const anti=(A,B,hit)=>{let a=0,n=0,d=0;for(const k of hit){const x=A[k],y=B[k];if(!x||!y)continue;n++;if(x[0]&&!x[1]&&!y[0]||x[1]&&!x[0]&&!y[1]){a++;if(ACT.has(k))d++}}return d?1:n?a/n:0};
 // Figures: 1,200,000 and 1.2 million and 1.2m are the same
 const nums=t=>[...String(t).toLowerCase().replace(/(\d)\s+(?=\d{3}\b)/g,'$1').matchAll(/(\d[\d,]*(?:\.\d+)?|\.\d+)\s*(%|million\b|m\b|thousand\b|k\b|billion\b|bn\b)?/g)].map(m=>{let v=parseFloat(m[1].replace(/,/g,''));const u=m[2]||'';if(/^m/.test(u))v*=1e6;else if(/^(t|k)/.test(u))v*=1e3;else if(/^b/.test(u))v*=1e9;return{v,p:u==='%',i:m.index}}).filter(x=>isFinite(x.v)&&!(x.v>=1990&&x.v<2100&&!x.p&&Number.isInteger(x.v)));
 const same=(a,b)=>a.p===b.p&&(Math.abs(a.v-b.v)<=Math.max(.006,Math.abs(b.v)*.0012)||!a.p&&a.v>0&&b.v>0&&[1e3,1e6].some(k=>Math.abs(a.v*k-b.v)<=b.v*.0012||Math.abs(b.v*k-a.v)<=a.v*.0012));
@@ -18,12 +26,13 @@ const cut=t=>String(t).split(/(?<=[.;?!])\s+(?=\S)|\n+/).map(x=>x.trim()).filter
 function judge(point,ans,given){const S=cut(ans);if(!S.length)return{s:0};
 const key=[...new Set(toks(point))],N=nums(point),fresh=N.filter(n=>!given.nums.some(g=>same(n,g))&&(n.v>=10||n.p||!Number.isInteger(n.v)));
 // the result of a working is its last new figure
-const main=fresh.length?fresh[fresh.length-1]:null;let best={s:0};
+const main=fresh.length?fresh[fresh.length-1]:null;let best={s:0};const PP=pol(point);
 const wt=k=>given.set.has(k)?.55:1,tot=key.reduce((a,k)=>a+wt(k),0)||1;
 for(let i=0;i<S.length;i++)for(let l=1;l<=3&&i+l<=S.length;l++){const x=S.slice(i,i+l).join(' '),T=new Set(toks(x)),hit=key.filter(k=>T.has(k)),c=hit.reduce((a,k)=>a+wt(k),0)/tot,own=hit.filter(k=>!given.set.has(k)).length,M=nums(x),nh=fresh.filter(n=>M.some(m=>same(m,n))).length,mh=main&&M.some(m=>same(m,main));
 let s=main?(mh?.55:0)+(fresh.length>1?.1*(nh/fresh.length):mh?.1:0)+.5*c:c*1.02+(own?0:-.25);
-const flip=!main&&negs(point)!==negs(S.slice(i,i+l).reduce((b,y)=>{const T1=new Set(toks(y)),n=key.filter(k=>T1.has(k)).length;return n>b.n?{n,y}:b},{n:0,y:''}).y);if(flip)s-=.1;s-=(l-1)*.03;if(s>best.s)best={s,x,c,mh:!!mh,own,flip}}
+const lead=S.slice(i,i+l).map(y=>[y,new Set(toks(y))]).map(([y,q])=>[y,hit.filter(k=>q.has(k))]).sort((a,b)=>b[1].length-a[1].length)[0];
+const flip=!main&&(anti(PP,pol(x),hit)>=AUTO.TA||lead[1].length>=hit.length*.6&&anti(PP,pol(lead[0]),lead[1])>=AUTO.TA);if(flip)s-=AUTO.PF;s-=(l-1)*.03;if(s>best.s)best={s,x,c,mh:!!mh,own,flip}}
 return{...best,main}}
 return{judge,cut,toks,
-// q.pts: [marks, text]; body: the question as text. Returns for every point {ok, near, x: the part of the answer it was found in}
-mark(q,body,ans){const given={nums:nums(body),set:new Set(toks(body))},A=cut(ans).filter(s=>!body.includes(s)).join('\n');return q.pts.map(p=>{const j=judge(p[1],A,given),ok=j.main?j.s>=AUTO.TN:j.s>=AUTO.TW&&!(j.flip&&j.s<.62);return{ok,near:!ok&&j.s>=(j.main?AUTO.TN:AUTO.TW)-.13,x:j.x||'',s:j.s,num:!!j.main}})},TN:.62,TW:.45}})();
+// q.pts: [marks, text]; body: the question as text. Returns for every point {ok, near, flip: the words are there but say the opposite, x: the part of the answer it was found in}
+mark(q,body,ans){const given={nums:nums(body),set:new Set(toks(body))},A=cut(ans).filter(s=>!body.includes(s)).join('\n');return q.pts.map(p=>{const j=judge(p[1],A,given),ok=j.main?j.s>=AUTO.TN:j.s>=AUTO.TW&&!j.flip;return{ok,near:!ok&&j.s>=(j.main?AUTO.TN:AUTO.TW)-.13,x:j.x||'',s:j.s,num:!!j.main,flip:!ok&&!!j.flip&&j.s>=AUTO.TW-.1}})},TN:.62,TW:.45,TA:.3,PF:.1}})();
