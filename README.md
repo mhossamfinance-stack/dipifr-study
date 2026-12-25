@@ -35,7 +35,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `coach.js`: expected score and daily session. `live.js`: touch, keyboard and small effects
 - `group.js`, `grouppl.js`: consolidation trainers
 - `index.html`: styles and screens
-- `standalone/pages.js`: makes `guide/` (one page per standard, three articles) and `sitemap.xml` for search engines during the build. `standalone/og.png`: picture shown when the link is shared
+- `standalone/pages.js`: makes `guide/` (one page per standard, three articles) during the build. The whole site is marked `noindex`, so search engines leave it out; see `FIND` in that file. `standalone/og.png`: picture shown when the link is shared
 - `standalone/`: accounts (`account.src.js`), database rules, phone app, marking key, build
 
 Check content with `node check.js`. Build with `sh standalone/build.sh`.
