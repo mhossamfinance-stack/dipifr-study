@@ -14,5 +14,5 @@ const ask=async(input,o={})=>{const r=await call(msgs(input),o);o.onText?.({text
 ask.json=async(input,o={})=>{const{text}=await call(msgs(input),o),a=text.indexOf('{'),b=text.lastIndexOf('}');try{return JSON.parse(text.slice(a,b+1))}catch{throw fail('invalid_json')}};
 window.OWNAI={has:()=>!!read(),sampler:()=>read()?ask:null,tail:()=>read().slice(-4),
 // A tiny request proves the key works before it is kept.
-set:async key=>{key=key.trim();if(!/^sk-ant-/.test(key))throw fail('bad_key');await call(msgs('Reply with OK.'),{key,max:1000});try{localStorage.setItem(K,key)}catch{throw fail('no_store')}},
+set:async key=>{key=key.trim();if(!/^sk-ant-/.test(key))throw fail('not_key');await call(msgs('Reply with OK.'),{key,max:1000});try{localStorage.setItem(K,key)}catch{throw fail('no_store')}},
 clear:()=>{try{localStorage.removeItem(K)}catch{}}}}
