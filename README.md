@@ -43,3 +43,7 @@ Check content with `node check.js`. Build with `sh standalone/build.sh`.
 ## Lesson videos
 
 `video.js` holds the scenes (`VID`), the start time of every scene (`VAUD`) and the player. The voice is one file per lesson, `audio/<id>.mp3`, computer generated. A lesson that has both shows its video at the top. `audio/` is copied after `sw.js` is written, so sound is not saved for offline use.
+
+## Weekly challenge
+
+`#challenge` gives one timed set a week (weeks start on Saturday) from standards already taught. `chPick()` in `index.html` chooses it; results are kept in `S.set['ch-<saturday>']`, answers move to `S.essays` once marked.
