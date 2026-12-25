@@ -28,14 +28,14 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `words.js`: terms and exam phrases. `words2.js`: a plain explanation of each term and the Arabic of each phrase, in the same order
 - `zero1.js`, `zero2.js`, `zero3.js`: from-zero explanation of every syllabus item
 - `marker.js`: prompts and checks for marking written answers with Claude
-- `para.js`, `para2-3.js`: short written cases. `cases.js`, `cases2.js`: case-style multiple choice (append only, at the end of `cases2.js`). `drill.js`: problems with new numbers each time
+- `para.js`, `para2-4.js`: short written cases. `cases.js`, `cases2.js`: case-style multiple choice (append only, at the end of `cases2.js`). `drill.js`: problems with new numbers each time
 - `begin.js`, `begin2.js`: first-read walkthroughs. `mixup.js`: easily confused pairs. `road.js`: stages to 100%
 - `tr.js`: Arabic terms and translation. `cat.js`: IFRS 18 categories
 - `journal.js`: journal entry trainer
 - `coach.js`: expected score and daily session. `live.js`: touch, keyboard and small effects
 - `group.js`, `grouppl.js`: consolidation trainers
 - `index.html`: styles and screens
-- `standalone/pages.js`: makes `guide/` (one page per standard, three articles) during the build. The whole site is marked `noindex`, so search engines leave it out; see `FIND` in that file. `standalone/og.png`: picture shown when the link is shared
+- `standalone/pages.js`: makes `guide/` (one page per standard, three articles) during the build. It also makes `sitemap.xml`. `FIND` in that file turns search engines on or off. `standalone/og.png`: picture shown when the link is shared
 - `standalone/`: accounts (`account.src.js`), database rules, phone app, marking key, build
 
 Check content with `node check.js`. Build with `sh standalone/build.sh`.
