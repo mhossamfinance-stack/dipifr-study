@@ -47,3 +47,7 @@ Check content with `node check.js`. Build with `sh standalone/build.sh`.
 ## Weekly challenge
 
 `#challenge` gives one timed set a week (weeks start on Saturday) from standards already taught. `chPick()` in `index.html` chooses it; results are kept in `S.set['ch-<saturday>']`, answers move to `S.essays` once marked.
+
+## Automatic marking
+
+`auto.js` marks written answers inside the page, free and offline: it looks for each point's figures and key words. `check.js` fails if it gives the model paragraphs less than 80% or a copied question more than 2%. Marking with Claude stays optional and needs the learner's own paid key.
