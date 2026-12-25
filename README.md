@@ -24,6 +24,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 
 - `content.js`, `syl1-3.js`: lessons, cards, multiple-choice questions, plan dates
 - `write.js`, `mixed.js`, `write2.js`: written questions (append new ones at the end of `write2.js`). `exam.js`, `exam2.js`: mock exams
+- `write3.js`: Arabic walkthroughs of the questions in `write2.js`
 - `words.js`: terms and exam phrases. `words2.js`: a plain explanation of each term and the Arabic of each phrase, in the same order
 - `zero1.js`, `zero2.js`, `zero3.js`: from-zero explanation of every syllabus item
 - `marker.js`: prompts and checks for marking written answers with Claude
@@ -34,6 +35,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `coach.js`: expected score and daily session. `live.js`: touch, keyboard and small effects
 - `group.js`, `grouppl.js`: consolidation trainers
 - `index.html`: styles and screens
+- `standalone/pages.js`: makes `guide/` (one page per standard, three articles) and `sitemap.xml` for search engines during the build. `standalone/og.png`: picture shown when the link is shared
 - `standalone/`: accounts (`account.src.js`), database rules, phone app, marking key, build
 
 Check content with `node check.js`. Build with `sh standalone/build.sh`.
