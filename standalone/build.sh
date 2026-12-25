@@ -17,3 +17,5 @@ const l=fs.readdirSync(D).filter(f=>f[0]!=='.').sort(),v=require('crypto').creat
 if(l.some(f=>/\.js$|\.html$/.test(f)&&/sk-ant-[A-Za-z0-9]{3}/.test(fs.readFileSync(D+f,'utf8'))))throw Error('an API key is in the build');
 fs.writeFileSync(D+'sw.js',fs.readFileSync('sw.js','utf8').replace('__VERSION__',v.digest('hex').slice(0,12)).replace('__FILES__',JSON.stringify(['./',...l])))"
 node pages.js
+# Lesson sound files: after sw.js, so they are not saved for offline use
+cp -r ../audio ../dist/audio
