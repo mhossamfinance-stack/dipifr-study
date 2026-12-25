@@ -39,3 +39,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `standalone/`: accounts (`account.src.js`), database rules, phone app, marking key, build
 
 Check content with `node check.js`. Build with `sh standalone/build.sh`.
+
+## Lesson videos
+
+`video.js` holds the scenes (`VID`), the start time of every scene (`VAUD`) and the player. The voice is one file per lesson, `audio/<id>.mp3`, computer generated. A lesson that has both shows its video at the top. `audio/` is copied after `sw.js` is written, so sound is not saved for offline use.
