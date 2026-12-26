@@ -18,6 +18,7 @@ for(const v in VAUD){if(!VID[v]){bad.push('no scenes: '+v);continue}const A=VAUD
 for(const t of ids){if(CASES.filter(c=>c[0]===t).length<5)bad.push('fewer than five cases: '+t);if(!BEGIN[t])bad.push('no walkthrough: '+t)}
 for(const d of DRILLS)for(let i=0;i<400;i++){const c=d.g();if(!ids.has(d.t)||/NaN|undefined|Infinity/.test(c.x+c.ar)||c.q.some(q=>!Number.isFinite(q[1])||q[1]<0||/NaN|undefined/.test(q[2]))){bad.push('problem '+d.id);break}}
 for(const m of MIX)if(!m.t.every(t=>ids.has(t))||!m.k.every(k=>k[1]===0||k[1]===1))bad.push('pair '+m.a);
+for(const t of[...ids,'all'])if(!fs.existsSync(require('path').join(__dirname,'pdf',t+'.pdf')))bad.push('no PDF: '+t);
 // Rules to write: the model sentence earns full marks, and the question alone does not
 {const seen=new Set();for(const x of RULES){if(!ids.has(x.t)||seen.has(x.id)||x.p.some(p=>!p[0]))bad.push('rule '+x.id);seen.add(x.id);if(RULE.mark(x,x.m).share<1)bad.push('rule model '+x.id);if(RULE.mark(x,x.q).share>=1)bad.push('rule question gives the answer '+x.id)}}
 // The daily plan: from any day, every lesson left is in it once and never before its lecture
