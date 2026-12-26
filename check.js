@@ -1,5 +1,5 @@
 // Content checks. Run: node check.js (exits 1 if anything is wrong).
-const fs=require('fs');eval(['content','exam','exam2','fun','syl1','syl2','syl3','write','mixed','write2','write3','words','words2','zero1','zero2','zero3','marker','coach','plan','journal','group','grouppl','road','begin','begin2','video','auto','rules','maps','para','para2','para3','para4','tr','cat','drill','cases','cases2','mixup'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+`
+const fs=require('fs');eval(['content','exam','exam2','fun','syl1','syl2','syl3','write','mixed','write2','write3','words','words2','zero1','zero2','zero3','marker','coach','plan','journal','group','grouppl','road','begin','begin2','video','auto','rules','maps','spots','para','para2','para3','para4','tr','cat','drill','cases','cases2','mixup'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+`
 const bad=[],ids=new Set(TOPICS.map(t=>t.id)),stems=new Set();
 for(const q of [...TOPICS.flatMap(t=>t.qs),...SYL.flatMap(o=>o.q)]){if(q.length<6||new Set(q.slice(1,5)).size<4||q.slice(0,6).some(x=>!x))bad.push('question: '+q[0]);if(stems.has(q[0]))bad.push('repeated question: '+q[0]);stems.add(q[0])}
 for(const o of SYL)if(!ids.has(o.t))bad.push('outcome without topic: '+o.c);
@@ -19,6 +19,7 @@ for(const t of ids){if(CASES.filter(c=>c[0]===t).length<5)bad.push('fewer than f
 for(const d of DRILLS)for(let i=0;i<400;i++){const c=d.g();if(!ids.has(d.t)||/NaN|undefined|Infinity/.test(c.x+c.ar)||c.q.some(q=>!Number.isFinite(q[1])||q[1]<0||/NaN|undefined/.test(q[2]))){bad.push('problem '+d.id);break}}
 for(const m of MIX)if(!m.t.every(t=>ids.has(t))||!m.k.every(k=>k[1]===0||k[1]===1))bad.push('pair '+m.a);
 {const seen=new Set();for(const l of LINKS){const k=[l[0],l[1]].sort().join();if(!ids.has(l[0])||!ids.has(l[1])||l[0]===l[1]||seen.has(k)||!l[2]||!l[3])bad.push('link '+k);seen.add(k)}for(const t of ids)if(!linksOf(t).length)bad.push('no links: '+t);for(const m of MAPS)if(!ids.has(m[3])||m[4].some(t=>!linkOf(m[3],t)))bad.push('map '+m[0]+' '+m[4].filter(t=>!linkOf(m[3],t)))}
+{const all=new Set();for(const x of SPOTS){const o=[...x.y,...x.n];if(x.y.length<2||x.n.length<2||new Set(o.map(y=>y[0])).size!==o.length||o.some(y=>!ids.has(y[0])||!y[1])||/\b(IAS|IFRS)\b \d/.test(x.q))bad.push('case '+x.id);x.y.forEach(y=>all.add(y[0]))}for(const t of ids)if(!all.has(t))bad.push('no case: '+t)}
 for(const t of[...ids,'all','maps'])if(!fs.existsSync(require('path').join(__dirname,'pdf',t+'.pdf')))bad.push('no PDF: '+t);
 // Rules to write: the model sentence earns full marks, and the question alone does not
 {const seen=new Set();for(const x of RULES){if(!ids.has(x.t)||seen.has(x.id)||x.p.some(p=>!p[0]))bad.push('rule '+x.id);seen.add(x.id);if(RULE.mark(x,x.m).share<1)bad.push('rule model '+x.id);if(RULE.mark(x,x.q).share>=1)bad.push('rule question gives the answer '+x.id)}}
