@@ -17,16 +17,19 @@ return{q,all,v,lo:Math.max(0,v-g),hi:Math.min(100,v+g)}}
 function strength(S,t,qs){const l=qs.filter(q=>q.t.id===t),mc=l.length?l.filter(q=>S.quiz[q.id]?.ok).length/l.length:0,w=PRACTICE.filter(p=>p.t.includes(t)&&S.essays[p.id]?.score!=null),read=S.done[t]?.v?.1:0;
 if(!w.length)return read+.5*mc;const m=w.reduce((a,p)=>a+marksOf(p),0);return .1*(read?1:0)+.35*mc+.55*w.reduce((a,p)=>a+Number(S.essays[p.id].score),0)/m}
 const need=(S,t,qs)=>(1-strength(S,t,qs))*(EXAM_WEIGHT[t]||1);
-// c: {S, now, min, qs, due, words, started: topic ids already taught, soon: topic ids of a lecture today or tomorrow, plan: today's entry of dayPlan}
+// c: {S, now, min, qs, due, words, rules: {due: ids, fresh: [{id, t}]}, started: topic ids already taught, soon: topic ids of a lecture today or tomorrow, plan: today's entry of dayPlan}
 function session(c){const{S,now,qs}=c,out=[],DAYMS=864e5,seen=new Set();let left=c.min;const add=x=>{out.push(x);left-=x.m};
 const known=c.started.filter(t=>S.done[t]?.v||strength(S,t,qs)>=.2),rank=[...c.started].sort((a,b)=>need(S,b,qs)-need(S,a,qs)||c.started.indexOf(a)-c.started.indexOf(b));
 const list=(k,ids,max,each,o)=>{const n=Math.min(ids.length,max,Math.floor(left/each));if(n<1||left<3)return;const l=ids.slice(0,n);if(k==='q')l.forEach(i=>seen.add(i));add({k,ids:l,m:Math.max(1,Math.round(n*each)),...(o?{o}:{})})};
 // The day's own work comes first: the new lesson with its questions, or writing on the last one
 const D=c.plan||{},dt=D.t||[],read=c.plan?[]:[...c.soon,...rank].filter((t,i,l)=>!S.done[t]?.v&&l.indexOf(t)===i);if(D.k==='z')left=Math.min(left,20);
+// Rules to write from memory: those due again, then new ones on lessons already studied
+const R=c.rules||{due:[],fresh:[]},fresh_=l=>R.fresh.filter(x=>l.includes(x.t)).map(x=>x.id);
 const para=()=>{const a=PARAS.find(p=>dt.includes(p.t[0])&&S.essays[p.id]?.score==null);if(a&&left>=10)add({k:'a',o:a.id,m:10})},drill=()=>{const a=DRILLS.find(x=>dt.includes(x.t)&&!S.set['calc-'+x.id]?.v?.ok);if(a&&left>=5)add({k:'n',o:a.id,m:5})};
-if(D.k==='l'){const l=dt.filter(t=>!S.done[t]?.v).slice(0,4);for(const t of l){add({k:'r',o:t,m:15});if(l.length>1)left=Math.max(left,10);list('q',qs.filter(q=>q.t.id===t&&!S.quiz[q.id]?.ok).map(q=>q.id),l.length>1?5:8,1.2,t)}if(l.length<2){para();drill()}}
-if(D.k==='w'){const p=PRACTICE.filter(p=>!p.mix&&p.t.some(t=>dt.includes(t))&&p.t.every(t=>known.includes(t))&&S.essays[p.id]?.score==null&&marksOf(p)*1.95<=left).sort((a,b)=>marksOf(b)-marksOf(a))[0];if(p)add({k:'p',o:p.id,m:Math.round(marksOf(p)*1.95)});else para();drill()}
+if(D.k==='l'){const l=dt.filter(t=>!S.done[t]?.v).slice(0,4);for(const t of l){add({k:'r',o:t,m:15});if(l.length>1)left=Math.max(left,10);list('q',qs.filter(q=>q.t.id===t&&!S.quiz[q.id]?.ok).map(q=>q.id),l.length>1?5:8,1.2,t)}if(l.length<2){list('u',fresh_(dt),2,1.5);para();drill()}}
+if(D.k==='w'){list('u',[...R.due,...fresh_(dt)],4,1.5);const p=PRACTICE.filter(p=>!p.mix&&p.t.some(t=>dt.includes(t))&&p.t.every(t=>known.includes(t))&&S.essays[p.id]?.score==null&&marksOf(p)*1.95<=left).sort((a,b)=>marksOf(b)-marksOf(a))[0];if(p)add({k:'p',o:p.id,m:Math.round(marksOf(p)*1.95)});else para();drill()}
 const has=(...k)=>out.some(x=>k.includes(x.k)),easy=D.k==='z';
+if(!has('u')){const l=[...R.due,...(easy?[]:fresh_(rank.filter(t=>known.includes(t))))];list('u',l,R.due.length>3?4:3,1.5)}
 if(read[0]&&left>=15)add({k:'r',o:read[0],m:15});
 const lastW=Math.max(0,...PRACTICE.filter(p=>S.essays[p.id]?.score!=null).map(p=>S.essays[p.id].t||0));
 if(!easy&&!has('p','a')&&D.k!=='l'&&now-lastW>1.5*DAYMS){const l=PRACTICE.filter(p=>{const e=S.essays[p.id],m=Math.round(marksOf(p)*1.95);return m<=left&&m<=c.min*.85&&p.t.every(t=>known.includes(t))&&!(e?.score!=null&&(e.score/marksOf(p)>=.8||now-e.t<14*DAYMS))}).map(p=>[p,p.t.reduce((a,t)=>a+need(S,t,qs),0)/p.t.length-(S.essays[p.id]?.score!=null?.3:0)]).sort((a,b)=>b[1]-a[1]);if(l[0])add({k:'p',o:l[0][0].id,m:Math.round(marksOf(l[0][0])*1.95)})}

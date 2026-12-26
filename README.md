@@ -32,6 +32,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `begin.js`, `begin2.js`: first-read walkthroughs. `mixup.js`: easily confused pairs. `road.js`: stages to 100%
 - `tr.js`: Arabic terms and translation. `cat.js`: IFRS 18 categories
 - `journal.js`: journal entry trainer
+- `rules.js`: rules to write from memory, with their free marker. Append only
 - `plan.js`: the daily plan. It stores no dates: every visit it spreads what is left (lessons, writing days, revision, mock exams) over the days up to the exam, so a missed day moves the rest
 - `coach.js`: expected score and daily session. `live.js`: touch, keyboard and small effects
 - `group.js`, `grouppl.js`: consolidation trainers

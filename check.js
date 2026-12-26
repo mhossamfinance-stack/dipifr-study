@@ -1,5 +1,5 @@
 // Content checks. Run: node check.js (exits 1 if anything is wrong).
-const fs=require('fs');eval(['content','exam','exam2','fun','syl1','syl2','syl3','write','mixed','write2','write3','words','words2','zero1','zero2','zero3','marker','coach','plan','journal','group','grouppl','road','begin','begin2','video','auto','para','para2','para3','para4','tr','cat','drill','cases','cases2','mixup'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+`
+const fs=require('fs');eval(['content','exam','exam2','fun','syl1','syl2','syl3','write','mixed','write2','write3','words','words2','zero1','zero2','zero3','marker','coach','plan','journal','group','grouppl','road','begin','begin2','video','auto','rules','para','para2','para3','para4','tr','cat','drill','cases','cases2','mixup'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+`
 const bad=[],ids=new Set(TOPICS.map(t=>t.id)),stems=new Set();
 for(const q of [...TOPICS.flatMap(t=>t.qs),...SYL.flatMap(o=>o.q)]){if(q.length<6||new Set(q.slice(1,5)).size<4||q.slice(0,6).some(x=>!x))bad.push('question: '+q[0]);if(stems.has(q[0]))bad.push('repeated question: '+q[0]);stems.add(q[0])}
 for(const o of SYL)if(!ids.has(o.t))bad.push('outcome without topic: '+o.c);
@@ -18,6 +18,8 @@ for(const v in VAUD){if(!VID[v]){bad.push('no scenes: '+v);continue}const A=VAUD
 for(const t of ids){if(CASES.filter(c=>c[0]===t).length<5)bad.push('fewer than five cases: '+t);if(!BEGIN[t])bad.push('no walkthrough: '+t)}
 for(const d of DRILLS)for(let i=0;i<400;i++){const c=d.g();if(!ids.has(d.t)||/NaN|undefined|Infinity/.test(c.x+c.ar)||c.q.some(q=>!Number.isFinite(q[1])||q[1]<0||/NaN|undefined/.test(q[2]))){bad.push('problem '+d.id);break}}
 for(const m of MIX)if(!m.t.every(t=>ids.has(t))||!m.k.every(k=>k[1]===0||k[1]===1))bad.push('pair '+m.a);
+// Rules to write: the model sentence earns full marks, and the question alone does not
+{const seen=new Set();for(const x of RULES){if(!ids.has(x.t)||seen.has(x.id)||x.p.some(p=>!p[0]))bad.push('rule '+x.id);seen.add(x.id);if(RULE.mark(x,x.m).share<1)bad.push('rule model '+x.id);if(RULE.mark(x,x.q).share>=1)bad.push('rule question gives the answer '+x.id)}}
 // The daily plan: from any day, every lesson left is in it once and never before its lecture
 {const g={},end=COURSE[COURSE.length-1][0];COURSE.forEach(c=>c[2].forEach(t=>g[t]=g[t]||c[0]));TOPICS.forEach(t=>g[t.id]=g[t.id]||end);const all=[...ids].sort((a,b)=>g[a]<g[b]?-1:g[a]>g[b]?1:0);
 for(const course of[0,1])for(const off of[[],[5],[0,1,2,3,4]])for(let n=0;n<200;n++)for(const k of[0,7,20,ids.size]){const now=pAdd('2026-12-01',n),left=all.slice(k),D=dayPlan({now,exam:'2027-06-10',off,left,gates:g,end:course?end:undefined,today:[],mocks:6,last:k&&n%3?{d:pAdd(now,-(n%4)-1),t:[all[k-1]]}:undefined}),l=D.flatMap(x=>x.k==='l'?x.t:[]);
