@@ -35,6 +35,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `pdf/`: one-page summary of every standard and `all.pdf`, made from the lesson files. Served at `guide/pdf/`. Make them again when the lessons change
 - `report.js`: numbers of the weekly report
 - `spots.js`: short cases where the learner names the standards. Append only
+- `sums.js`: finished calculations that the learner explains in one sentence, marked like the rules. Append only
 - `maps.js`: links between the standards, the ready mind maps and the ring picture. `pdf/maps.pdf` is made from it
 - `rules.js`: rules to write from memory, with their free marker. Append only
 - `plan.js`: the daily plan. It stores no dates: every visit it spreads what is left (lessons, writing days, revision, mock exams) over the days up to the exam, so a missed day moves the rest
