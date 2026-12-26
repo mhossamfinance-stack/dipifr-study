@@ -19,3 +19,5 @@ fs.writeFileSync(D+'sw.js',fs.readFileSync('sw.js','utf8').replace('__VERSION__'
 node pages.js
 # Lesson sound files: after sw.js, so they are not saved for offline use
 cp -r ../audio ../dist/audio
+# One-page summaries: under guide/, which the offline copy does not mistake for the app itself
+mkdir -p ../dist/guide && cp -r ../pdf ../dist/guide/pdf
