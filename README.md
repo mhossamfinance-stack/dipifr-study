@@ -39,6 +39,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `maps.js`: links between the standards, the ready mind maps and the ring picture. `pdf/maps.pdf` is made from it
 - `rules.js`: rules to write from memory, with their free marker. Append only
 - `plan.js`: the daily plan. It stores no dates: every visit it spreads what is left (lessons, writing days, revision, mock exams) over the days up to the exam, so a missed day moves the rest
+- `target.js`: the daily target against what was done, and what is missing in lessons whose turn has passed. One small record a day is saved in `S.set['day-<date>']`; `S.set.ahead` keeps the plan of the last visit, so days the site was not opened still show their target
 - `coach.js`: expected score and daily session. `live.js`: touch, keyboard and small effects
 - `group.js`, `grouppl.js`: consolidation trainers
 - `index.html`: styles and screens
