@@ -50,6 +50,8 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 
 Check content with `node check.js`. Build with `sh standalone/build.sh`.
 
+`standalone/screens.js` opens every page of the built site on a 375px wide phone and tries the main buttons. It runs on every push, and a broken page stops the update of the site. To run it by hand: `npm install --no-save playwright-core` inside `standalone/`, build, then `node standalone/screens.js`.
+
 ## Lesson videos
 
 `video.js` holds the scenes (`VID`), the start time of every scene (`VAUD`) and the player. The voice is one file per lesson, `audio/<id>.mp3`, computer generated. A lesson that has both shows its video at the top. `audio/` is copied after `sw.js` is written, so sound is not saved for offline use.

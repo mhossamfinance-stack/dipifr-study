@@ -19,6 +19,11 @@ jobs:
           node-version: 22
       - run: node check.js
       - run: sh standalone/build.sh
+      # Opens every page on a phone screen. Nothing is published if one is broken
+      - run: npm install --no-save --no-audit --no-fund playwright-core@1.66.1
+        working-directory: standalone
+      - run: node standalone/screens.js
+        timeout-minutes: 8
   # Free GitHub Pages needs a public repository, so a private one is only checked.
   site:
     needs: check
