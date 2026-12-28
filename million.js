@@ -332,10 +332,10 @@ function start(){
 const safe=n=>n>=10?PTS[9]:n>=5?PTS[4]:0;
 function lock(){
   if(S.done)return;
-  if(S.life&&S.sel){S.life=0;S.slip.push(S.q);if(!M.bad.includes(S.q))M.bad.push(S.q);S.cut=[...S.cut,S.sel];S.sel=null;S.typed='';S.saved=true;save();return draw()}
+  if(S.life&&S.sel){S.life=0;S.slip.push(S.q);if(!M.bad.includes(S.q))M.bad.push(S.q);S.cut=[...S.cut,S.sel];S.sel=null;S.typed='';S.saved=true;save();api.answered?.(S.q,false);return draw()}
   S.done=true;const ok=S.sel===0;S.log.push([S.q,ok]);
   M.seen=[...new Set([...M.seen,S.q])];if(!S.slip?.includes(S.q))M.bad=M.bad.filter(i=>i!==S.q);if(!ok&&!M.bad.includes(S.q))M.bad.push(S.q);
-  if(ok)S.n++;save();draw();
+  if(ok)S.n++;save();if(!S.slip?.includes(S.q))api.answered?.(S.q,ok);draw();
 }
 function end(pts,how){S.v='end';S.pts=pts;S.how=how;S.rec=pts>M.best;if(S.rec){M.best=pts;save()}draw()}
 // Writing station after floors 5 and 10: one rule in English, marked by the site's own marker (rules.js)
@@ -420,7 +420,7 @@ function draw(){
   if(S.v==='play'&&S.done)$('#m-why').scrollIntoView({block:'nearest'});
   if(S.v==='play'&&S.timed&&!S.done)tick=setInterval(()=>{if(!el.isConnected||!$('#m-clock'))return clearInterval(tick);S.left--;$('#m-clock').textContent=S.left;if(S.left<=0){S.sel=null;lock()}},1000);
 }
-// host: open(n) is the standard open, when(n) its date or '', load() and save(state), lesson(n) link or nothing, syl(n) its syllabus item codes,
+// host: open(n) is the standard open, when(n) its date or '', load() and save(state), lesson(n) link or nothing, syl(n) its syllabus item codes, answered(question, ok) the first answer to a question,
 // rules() the list from rules.js, mark(rule, text) its marker, ruleDone(rule, ok) saves the result
 function mount(root,host,state){
   style();el=root;api=host;M={bad:[],seen:[],best:0,...api.load()};if(state?.v)S=state;
@@ -434,5 +434,5 @@ function mount(root,host,state){
   if(S.v==='write'&&!api.rules)S.v='home';
   draw();
 }
-return{Q,right,isFig,ORDER,tid,mount,banner:()=>{style();return banner()},state:()=>S};
+return{Q,right,txt:T,pick:k=>{S={v:'home',stds:[k],timed:S.timed}},isFig,ORDER,tid,mount,banner:()=>{style();return banner()},state:()=>S};
 })();
