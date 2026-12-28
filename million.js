@@ -274,6 +274,7 @@ const CSS=`.mil,.m-pic{--bg:light-dark(#fff,#102a30);--ink:light-dark(#17292d,#e
 .m-stds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.mil .m-stds button{text-align:start}.m-stds small{display:block;color:var(--mute);font-size:13px;font-weight:400}.mil button[aria-pressed=true]{background:var(--sel);border-color:var(--brick);color:var(--ink)}.mil [aria-pressed=true] small{color:var(--ink)}
 .mil label{display:flex;gap:10px;align-items:center;min-height:44px}.mil input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--brick)}
 .m-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--mute);font-size:14px}.m-top b{color:var(--ink)}
+.m-src{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:10px 0 6px;color:var(--mute);font-size:14px}.m-src b{padding:1px 12px;border-radius:99px;color:var(--ink)}.m-l0{background:var(--ok)}.m-l1{background:var(--sel)}.m-l2{background:var(--no)}
 .m-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mil .m-opts button{display:flex;justify-content:flex-start;gap:10px;text-align:start;min-height:62px;align-items:center;opacity:1}.m-opts i{font-style:normal;font-weight:700;color:var(--brick)}.m-opts .m-ok i,.m-opts .m-no i,.m-opts [aria-pressed=true] i{color:inherit}.mil .m-opts .m-ok{background:var(--ok);border-color:#2e8b4f}.mil .m-opts .m-no{background:var(--no);border-color:var(--brick)}.mil .m-opts .m-cut{visibility:hidden}
 .m-en{direction:ltr;text-align:left}.mil textarea{display:block;width:100%;min-height:110px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;resize:vertical}.mil ul{margin:6px 0;padding-inline-start:20px}
 .mil .m-fig input{display:block;width:100%;max-width:340px;height:56px;padding:8px 14px;font:700 22px/1.4 Alexandria,Tahoma,sans-serif;text-align:left;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}.m-fig span{display:block;border-radius:10px}.m-fig .m-ok,.m-fig .m-no{padding:12px 16px;margin-bottom:10px;font-weight:700}.m-fig .m-ok{background:var(--ok)}.m-fig .m-no{background:var(--no)}#m-nm{color:var(--mute);font-size:14px;margin-top:8px}
@@ -331,6 +332,8 @@ const act={
   check:()=>{const w=S.w,t=$('#m-w').value.trim();if(t.split(/\s+/).length<3)return $('#m-w').focus();w.tx=t;const x=ruleOf(w.id);w.r=api.mark(x,t);const ok=w.r.share===1;S.wr.push(ok);if(ok)S.life=1;api.ruleDone?.(x,ok);draw();$('#m-why').scrollIntoView({block:'nearest'})},
   skip:()=>go()
 };
+// Under every question: its difficulty, and what it is based on. These are practice questions, not past exam questions.
+const LV=['سهل','متوسط','صعب'],src=q=>{const c=api.syl?.(q[0])||[];return `<div class="m-src"><b class="m-l${q[1]}">${LV[q[1]]}</b><span>المصدر: سؤال تدريبي على <bdi>${code(q[0])}</bdi>${c.length?`، ${c.length>1?'بنود':'بند'} <bdi dir="ltr">${c.join(', ')}</bdi> في منهج ACCA`:''}. مش من امتحان سابق.</span></div>`};
 const figure=q=>S.done?`<div class="m-fig"><span class="${S.sel===0?'m-ok':'m-no'}">إجابتك: <bdi dir="ltr">${S.typed.replace(/</g,'&lt;')||'مفيش'}</bdi></span>${S.sel===0?'':`<span class="m-ok">الصح: ${T(q[3][0])}</span>`}</div>`:`<div class="m-fig"><label for="m-n">احسب الناتج واكتبه بالدولار</label><input id="m-n" type="text" inputmode="decimal" autocomplete="off" dir="ltr" value="${S.typed.replace(/"/g,'&quot;')}"><span id="m-nm" role="status">من غير اختيارات، زي الامتحان. هات الآلة الحاسبة وورقة.</span></div>`;
 const views={
 home:()=>`<h1 class="m-ban">${banner()}</h1><p>15 سؤال، وكل إجابة صح بتبني دور. الأدوار الـ5 الأولى سهلة، وبعدها متوسطة، وآخر 5 صعبة، ولو السؤال حسبة بتكتب الناتج بنفسك من غير اختيارات. الدور 5 والدور 10 أمان: لو غلطت بعدهم نقطهم محفوظة.${api.rules?' وبعد كل واحد فيهم تكتب قاعدة بالإنجليزي وتكسب فرصة تانية.':''}</p>
@@ -341,7 +344,7 @@ home:()=>`<h1 class="m-ban">${banner()}</h1><p>15 سؤال، وكل إجابة �
 <p class="m-mute">${S.stds.length?'':'اختار standard واحد على الأقل. '}${M.best?`أعلى نتيجة ليك: ${fmt(M.best)}. `:''}${M.bad.length?`الأسئلة اللي غلطت فيها (${M.bad.length}) هتظهرلك الأول.`:'الأسئلة اللي تغلط فيها هتظهرلك الأول في الدور الجاي.'}</p>`,
 play:()=>{const q=Q[S.q],ok=S.sel===0,lv=S.done&&ok?S.n-1:S.n,sp=S.spare[S.n/5|0];
 return `<div class="m-top"><span>الدور <b>${lv+1}</b> من 15، <bdi>${code(q[0])}</bdi></span><span>السؤال بـ <b>${fmt(PTS[lv])}</b> نقطة</span>${S.timed&&!S.done?`<span>باقي <b id="m-clock">${S.left}</b> ثانية</span>`:''}</div>
-<h2>${T(q[2])}</h2>${typing()?figure(q):`<div class="m-opts">${S.ord.map((o,i)=>`<button data-a="pick" data-k="${o}" class="${S.cut.includes(o)?'m-cut':S.done?(o===0?'m-ok':o===S.sel?'m-no':''):''}" aria-pressed="${!S.done&&S.sel===o}" ${S.done?'disabled':''}><i>${'أبجد'[i]}</i><span>${T(q[3][o])}</span></button>`).join('')}</div>`}
+${src(q)}<h2>${T(q[2])}</h2>${typing()?figure(q):`<div class="m-opts">${S.ord.map((o,i)=>`<button data-a="pick" data-k="${o}" class="${S.cut.includes(o)?'m-cut':S.done?(o===0?'m-ok':o===S.sel?'m-no':''):''}" aria-pressed="${!S.done&&S.sel===o}" ${S.done?'disabled':''}><i>${'أبجد'[i]}</i><span>${T(q[3][o])}</span></button>`).join('')}</div>`}
 ${S.saved&&!S.done?`<div class="m-note"><b>غلط، بس الفرصة التانية أنقذتك.</b> ${typing()?'احسبها تاني.':'اختار من الباقي.'}</div>`:S.life&&!S.done?'<p class="m-mute" style="margin-top:12px">معاك فرصة تانية.</p>':''}
 ${S.hint&&!S.done?`<div class="m-note"><b>تلميح: </b>${T(q[4])}</div>`:''}
 ${S.done?`<div class="m-note" id="m-why"><b>${ok?'صح. ':S.sel===null?'الوقت خلص. ':'غلط. '}</b>${T(q[5])}</div><div class="m-row"><button class="m-go" data-a="next">${!ok?'شوف النتيجة':S.n===F?'افتح البرج':'الدور اللي بعده'}</button></div>`
@@ -356,7 +359,7 @@ end:()=>{const bad=[...new Set([...(S.slip||[]),...S.log.filter(x=>!x[1]).map(x=
 return `<h1>${{win:'البرج كمل',quit:'انسحبت بنقطك',lose:'البنا وقف هنا'}[S.how]}</h1><div class="m-big">${fmt(S.pts)}</div><p>نقطة، وبنيت ${S.n} من 15 دور.${S.rec?' دي أعلى نتيجة ليك.':''}</p>
 ${by.length?`<h3>إجاباتك الصح</h3><p>${by.map(([k,a])=>`<bdi>${code(k)}</bdi>: ${a.filter(x=>x[1]).length} من ${a.length}`).join('، ')}</p>`:''}
 ${S.wr?.length?`<h3>الكتابة</h3><p>${S.wr.filter(Boolean).length} من ${S.wr.length} قاعدة كاملة.</p>`:''}
-${bad.map(q=>`<div class="m-rev"><p><b>راجع: ${T(q[2])}</b></p><p>الإجابة: ${T(q[3][0])}</p><p>${T(q[5])}</p>${api.lesson?`<p><a href="${api.lesson(q[0])}">افتح درس <bdi>${code(q[0])}</bdi></a></p>`:''}</div>`).join('')}
+${bad.map(q=>`<div class="m-rev">${src(q)}<p><b>راجع: ${T(q[2])}</b></p><p>الإجابة: ${T(q[3][0])}</p><p>${T(q[5])}</p>${api.lesson?`<p><a href="${api.lesson(q[0])}">افتح درس <bdi>${code(q[0])}</bdi></a></p>`:''}</div>`).join('')}
 <div class="m-row"><button class="m-go" data-a="start">العب تاني</button><button data-a="home">غيّر الـ standards</button></div>`}};
 function tower(n,labels=true){
   const y=i=>470-(i+1)*24;let s='';
@@ -385,7 +388,7 @@ function draw(){
   if(S.v==='play'&&S.done)$('#m-why').scrollIntoView({block:'nearest'});
   if(S.v==='play'&&S.timed&&!S.done)tick=setInterval(()=>{if(!el.isConnected||!$('#m-clock'))return clearInterval(tick);S.left--;$('#m-clock').textContent=S.left;if(S.left<=0){S.sel=null;lock()}},1000);
 }
-// host: open(n) is the standard open, when(n) its date or '', load() and save(state), lesson(n) link or nothing,
+// host: open(n) is the standard open, when(n) its date or '', load() and save(state), lesson(n) link or nothing, syl(n) its syllabus item codes,
 // rules() the list from rules.js, mark(rule, text) its marker, ruleDone(rule, ok) saves the result
 function mount(root,host,state){
   style();el=root;api=host;M={bad:[],seen:[],best:0,...api.load()};if(state?.v)S=state;
