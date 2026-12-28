@@ -31,6 +31,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `para.js`, `para2-4.js`: short written cases. `cases.js`, `cases2.js`: case-style multiple choice (append only, at the end of `cases2.js`). `drill.js`: problems with new numbers each time
 - `begin.js`, `begin2.js`: first-read walkthroughs. `mixup.js`: easily confused pairs. `road.js`: stages to 100%
 - `tr.js`: Arabic terms and translation. `cat.js`: IFRS 18 categories
+- `million.js`: the game at `#play-million` and its questions (append only). A standard opens once it is taught
 - `journal.js`: journal entry trainer
 - `pdf/`: one-page summary of every standard and `all.pdf`, made from the lesson files. Served at `guide/pdf/`. Make them again when the lessons change
 - `report.js`: numbers of the weekly report

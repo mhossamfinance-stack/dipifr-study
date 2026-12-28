@@ -235,6 +235,7 @@ header{background:#fff;color:var(--ink);border-bottom:1px solid var(--ln)}.grp a
 <script src="cases.js"></script>
 <script src="cases2.js"></script>
 <script src="mixup.js"></script>
+<script src="million.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -876,7 +877,7 @@ ready(){readyView()},
 journal(){journalView()},
 prep(id){const m=MOCKS.find(x=>x.qs.some(q=>q.id===id));return m?paper(m,m.qs.find(q=>q.id===id)):prepHome()},
 play(g){if(GAMES[g])return GAMES[g]();const bs=k=>S.set['game-'+k]?.v;
-app.innerHTML=`<div class="hd"><div><h1>ألعاب</h1><p>العب خمس دقايق بين الدروس.</p></div>${owl('happy')}</div><section class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${[['tower','a','ابني البرج','كل إجابة صح تزود دور. معاك 3 محاولات.','أعلى برج','دور'],['match','d','وصّل المعيار','اقلب الكروت ووصل رقم المعيار باسمه بأقل محاولات.','أحسن نتيجة','محاولة'],['sort','c','P/L ولا OCI؟','60 ثانية. وديّ كل بند لمكانه الصح.','أعلى نتيجة','نقطة']].map(x=>`<div class="kb k-${x[1]}">${PIC[x[1]]}<h2>${x[2]}</h2><p>${x[3]}</p><p><b>${bs(x[0])!=null?`${x[4]}: ${bs(x[0])} ${x[5]}`:'لسه ما لعبتهاش'}</b></p><a class="b go" href="#play-${x[0]}">العب</a></div>`).join('')}</section>`},
+app.innerHTML=`<div class="hd"><div><h1>ألعاب</h1><p>العب خمس دقايق بين الدروس.</p></div>${owl('happy')}</div><section class="p g2" style="align-items:center"><a href="#play-million" aria-label="العب برج المليون">${Million.banner()}</a><div><h2>برج المليون</h2><p>15 سؤال بيصعبوا واحدة واحدة، على المعايير اللي أخدتها بس. معاك حذف إجابتين وتلميح وتغيير سؤال. وفي النص تكتب قاعدة بالإنجليزي.</p><p><b>${bs('million')?`أعلى نتيجة: ${f(bs('million'))} نقطة`:'لسه ما لعبتهاش'}</b></p><a class="b go" href="#play-million">العب</a></div></section><section class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))">${[['tower','a','ابني البرج','كل إجابة صح تزود دور. معاك 3 محاولات.','أعلى برج','دور'],['match','d','وصّل المعيار','اقلب الكروت ووصل رقم المعيار باسمه بأقل محاولات.','أحسن نتيجة','محاولة'],['sort','c','P/L ولا OCI؟','60 ثانية. وديّ كل بند لمكانه الصح.','أعلى نتيجة','نقطة']].map(x=>`<div class="kb k-${x[1]}">${PIC[x[1]]}<h2>${x[2]}</h2><p>${x[3]}</p><p><b>${bs(x[0])!=null?`${x[4]}: ${bs(x[0])} ${x[5]}`:'لسه ما لعبتهاش'}</b></p><a class="b go" href="#play-${x[0]}">العب</a></div>`).join('')}</section>`},
 lab(){const F=(id,l,v)=>`<div><label for="${id}">${l}</label><input id="${id}" type="number" inputmode="decimal" value="${S.set[id]?.v??v}"></div>`;
 app.innerHTML=`<h1>معمل الأرقام</h1><p>غيّر أي رقم وشوف المعالجة بتتغير إزاي.</p>
 <section class="p"><h2>Lease liability <bdi>(IFRS 16)</bdi></h2><div class="g2">${F('l-pay','الدفعة السنوية، آخر السنة',10000)}${F('l-rate','معدل الخصم %',5)}${F('l-n','عدد السنين (حتى 15)',3)}</div><div class="scroll" style="overflow-x:auto" id="lease"></div></section>
@@ -1044,6 +1045,8 @@ if(on)examScreen(m,q);if(on||$('#key').hidden){clock=setInterval(tick,1000);tick
 const best=(k,v,low)=>{const b=S.set['game-'+k]?.v,n=b==null||(low?v<b:v>b);if(n)put('set','game-'+k,{v});return n};
 const over=(t,mood,again)=>{app.innerHTML=`<div class="hd"><div><h1>${t}</h1></div>${owl(mood)}</div><div class="row"><button class="go" id="ag">العب تاني</button><a class="b" href="#play">كل الألعاب</a></div>`;$('#ag').onclick=again;$('#ag').focus()};
 const GAMES={
+million(){const id=Million.tid,ts=taught();app.innerHTML='<div id="mil"></div>';Million.mount($('#mil'),{open:k=>ts.includes(id(k)),when:k=>crs().find(c=>c[2].includes(id(k))&&c[0]>today())?.[0]||'',lesson:k=>'#lesson-'+id(k),rules:()=>RULES,mark:RULE.mark,ruleDone:(x,ok)=>{const b=ok?Math.min(5,wb(x)+1):0;put('cards',x.id,{b,due:add(today(),[1,1,3,7,16,35][b])})},
+load:()=>({...S.set['mil']?.v,best:S.set['game-million']?.v||0}),save:m=>{put('set','mil',{v:{bad:m.bad,seen:m.seen}});if(m.best)best('million',m.best)}})},
 tower(){let h=0,life=3,deck=mix(QS),mood='ok',msg='جاوب صح عشان تزود دور.';const C=['#8db8ff','#7fd9b8','#ffb38a','#c9adff','#ff9dbf'];
 const step=()=>{if(!life||!deck.length){const n=best('tower',h);return over(`برجك وصل ${h} دور${n&&h?'. رقم قياسي جديد':''}`,h>4?'happy':'ok',GAMES.tower)}const q=deck.pop(),o=mix(q.o);
 app.innerHTML=`<div class="top"><h1>ابني البرج</h1><p><b>${h}</b> دور، باقي <b>${life}</b> ${life===1?'محاولة':'محاولات'}</p></div><section class="tower"><div class="p"><p class="en"><b>${esc(q.s)}</b></p><div id="o">${o.map((x,i)=>`<button class="opt" data-i="${i}">${esc(x)}</button>`).join('')}</div><p id="fb" role="status">${msg}</p></div><div class="sky">${Array.from({length:Math.min(h,13)},(_,i)=>`<i style="--f:${C[(h-Math.min(h,13)+i)%5]}"></i>`).join('')}${owl(mood)}</div></section>`;
