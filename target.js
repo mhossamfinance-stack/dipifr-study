@@ -14,3 +14,5 @@ const t=r.plan?.[0]==='l'?r.plan[1]:[];return t.length?(lessons>=t.length?'full'
 // What is still missing in one topic
 function topicLeft(S,id,c){const n=(l,f)=>[l.filter(f).length,l.length],w=[...c.paras.filter(p=>p.t[0]===id),...c.practice.filter(p=>!p.mix&&p.t[0]===id)],q=n(c.qs.filter(x=>x.t.id===id),x=>S.quiz[x.id]?.ok),r=!!S.done[id]?.v,wr=n(w,p=>S.essays[p.id]?.score!=null);
 return{id,read:r,q,mem:n(c.mem.filter(x=>x.t===id),x=>S.cards[x.id]),wr,min:Math.round(((r?0:15)+(q[1]-q[0])*1.2+(wr[0]||!wr[1]?0:10))/5)*5}}
+// Share of the due lessons finished, 0 to 100, weighted by time as in topicLeft: the lesson 15 minutes, a question 1.2, the first written answer 10. 100 only when nothing is missing
+function duePct(l){let a=0,b=0;for(const x of l){const w=x.wr[1]?10:0;b+=15+x.q[1]*1.2+w;a+=(x.read?15:0)+x.q[0]*1.2+(x.wr[0]?w:0)}return!b||b-a<.01?100:Math.min(99,Math.floor(100*a/b))}
