@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each learner can reach only their own progress. Everything else is closed.
+    // Each learner can reach only their own progress.
     match /users/{uid} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
@@ -9,6 +9,23 @@ service cloud.firestore {
         && request.resource.data.rev is int
         && request.resource.data.json is string
         && request.resource.data.json.size() < 900000;
+    }
+    // Competition: signed-in learners see the records, and each one writes only their own. Everything else is closed.
+    match /race/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n', 'r', 't', 'd', 'at'])
+        && request.resource.data.keys().hasAll(['n', 'r', 't', 'd', 'at'])
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 40
+        && request.resource.data.r is int
+        && request.resource.data.r >= 0 && request.resource.data.r < 1000000000
+        && request.resource.data.t is int
+        && request.resource.data.t >= 0 && request.resource.data.t < 100000
+        && request.resource.data.d is string
+        && request.resource.data.d.matches('^[01]{1,80}$')
+        && request.resource.data.at == request.time;
     }
   }
 }

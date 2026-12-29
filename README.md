@@ -61,6 +61,10 @@ Check content with `node check.js`. Build with `sh standalone/build.sh`.
 
 `#challenge` gives one timed set a week (weeks start on Saturday) from standards already taught. `chPick()` in `index.html` chooses it; results are kept in `S.set['ch-<saturday>']`, answers move to `S.essays` once marked.
 
+## Competition
+
+`#race` ranks learners by points, for the week (from Saturday) and since the start. `race.js` counts the points from saved progress. Joining is optional and needs an account: the learner picks a public name (`S.set.race`), and one record per learner is kept in the `race` collection: name, points and finished lessons. Signed-in learners can read it. Points are counted on the learner's device, so they rest on trust. It needs the current `standalone/firestore.rules` published in the Firebase console; until then the screen says it is being prepared. To remove a bad name, delete its record in the console.
+
 ## Automatic marking
 
 `auto.js` marks written answers inside the page, free and offline: it looks for each point's figures and key words. `check.js` fails if it gives the model paragraphs less than 80% or a copied question more than 2%. Marking with Claude stays optional and needs the learner's own paid key.
