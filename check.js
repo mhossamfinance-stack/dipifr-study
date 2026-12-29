@@ -7,6 +7,7 @@ for(const p of PRACTICE)if(p.reqs)p.reqs.forEach((r,i)=>{const n=p.pts.filter(x=
 for(const p of PRACTICE)if(p.mix&&p.pts.reduce((a,x)=>a+x[0],0)!==25)bad.push('full question total '+p.id);
 for(const k in WALK)if(!PRACTICE.some(p=>p.id===k)||!WALK[k].some(x=>x.startsWith('! ')))bad.push('walkthrough '+k);
 for(const q of MOCKS.flatMap(m=>m.qs)){if(q.pts.reduce((a,x)=>a+x[0],0)!==25)bad.push('mock total '+q.id);if(q.req.length>1)q.req.forEach((r,i)=>{const k='('+(q.q===4?i+1:'abcde'[i])+')',n=q.pts.filter(x=>x[1].startsWith(k)).reduce((a,x)=>a+x[0],0);if(n!==r[1])bad.push('marks '+q.id+' '+k+': '+n+' for '+r[1])})}
+for(const x of SITTINGS)if(OFFICIAL[x[0]]?.length!==4||OFFICIAL[x[0]].some(q=>!q[0]||!q[1].length||q[1].some(i=>!PRACTICE.some(p=>p.id===i))))bad.push('official exam '+x[0]);
 for(const t of ids)if(!TERMS.some(x=>x.t===t)||!PHRASES.some(x=>x.t===t))bad.push('no terms or phrases: '+t);
 for(let lv=1;lv<4;lv++)for(let s=0;s<3000;s++){const c=plCase(lv,s),o=c.own/100,par=c.P.pat-o*c.div+o*c.sa-(c.full?0:c.imp)-c.unw-c.pP+c.as;if(Math.abs(par-c.par)>.01)bad.push('profit or loss case '+lv+'/'+s);groupSteps(groupCase(lv,s))}
 for(const e of JE){if(!ids.has(e.t))bad.push('entry topic '+e.id);for(let s=0;s<300;s++){const c=jeCase(e.id,s*7919);if(c.l.some(x=>!x[1])||new Set(c.all).size!==c.all.length||!jeCheck(c,c.l.map(x=>[x[0],Math.sign(x[1]),Math.abs(x[1])])).ok)bad.push('entry '+e.id+'/'+s)}}
