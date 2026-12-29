@@ -18,7 +18,7 @@ window.ACCOUNT={
  remove:async pw=>{const u=auth.currentUser;if(who(u).google&&!pw)await reauthenticateWithPopup(u,new GoogleAuthProvider());else await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw));await deleteDoc(race(u.uid)).catch(e=>{if(e.code!=='permission-denied')throw e});await deleteDoc(ref(u.uid));await deleteUser(u)},
  // Competition: one record per learner who joined, readable by signed-in learners. n name, r week*100000+points, t all points, d finished lessons as 0 and 1
  race:{put:(uid,d)=>setDoc(race(uid),{...d,at:serverTimestamp()}),leave:uid=>deleteDoc(race(uid)),
-  top:async(f,lo,hi)=>(await getDocs(query(collection(db,'race'),where(f,'>=',lo),where(f,'<',hi),orderBy(f,'desc'),limit(50)))).docs.map(x=>({id:x.id,...x.data()})),
+  top:async(f,lo,hi,n=50)=>(await getDocs(query(collection(db,'race'),where(f,'>=',lo),where(f,'<',hi),orderBy(f,'desc'),limit(n)))).docs.map(x=>({id:x.id,...x.data()})),
   above:async(f,v,hi)=>(await getCount(query(collection(db,'race'),where(f,'>',v),where(f,'<',hi)))).data().count},
  load:async uid=>{const s=await getDoc(ref(uid));return s.exists()?{rev:s.data().rev,data:JSON.parse(s.data().json)}:{rev:0,data:null}},
  // If another device saved since rev, mix() merges its data with ours before writing.
