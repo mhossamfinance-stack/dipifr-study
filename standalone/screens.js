@@ -26,7 +26,7 @@ while(todo.length){const h=todo.shift();await open(p,h);const k=h.split('-')[0];
 where='crawl';if(ids.length<30||kinds.lesson<ids.length)fail('only '+kinds.lesson+' lesson pages found');
 
 await run(p,'quiz question','quiz',async()=>{await p.click('#s0');await look(p);await p.click('.opt');await look(p);await p.click('#nx');await p.click('#stop')});
-await run(p,'lesson questions','lesson-ias16',async()=>{await p.click('#done');await look(p);await p.click('#stop')});
+await run(p,'lesson questions','lesson-ias16',async()=>{await p.click('#done');await p.waitForSelector('#lqa');await look(p);await p.click('#lqa');await look(p);await p.click('#stop')});
 await run(p,'million tower','play-million',async()=>{await p.click('[data-a=start]');await look(p);await p.click('[data-a=pick]');await p.click('[data-a=lock]');await look(p);await p.click('[data-a=next]')});
 await run(p,'tower game','play-tower',async()=>{await p.click('.opt')});
 await run(p,'words','words',async()=>{await p.click('#w2');await look(p);await p.click('#wk')});
