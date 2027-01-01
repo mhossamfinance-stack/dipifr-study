@@ -1,5 +1,5 @@
 // Content checks. Run: node check.js (exits 1 if anything is wrong).
-const fs=require('fs');eval(['content','exam','exam2','fun','syl1','syl2','syl3','write','mixed','write2','write3','words','words2','zero1','zero2','zero3','marker','coach','plan','target','journal','group','grouppl','road','begin','begin2','video','auto','rules','sums','maps','spots','report','para','para2','para3','para4','tr','cat','drill','cases','cases2','mixup','million','levels','race','ar'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+`
+const fs=require('fs');eval(['content','exam','exam2','fun','syl1','syl2','syl3','write','mixed','write2','write3','words','words2','zero1','zero2','zero3','marker','coach','plan','target','journal','group','grouppl','road','begin','begin2','video','auto','rules','sums','maps','spots','report','para','para2','para3','para4','tr','cat','drill','cases','cases2','mixup','million','levels','race','ar','easy'].map(f=>fs.readFileSync(__dirname+'/'+f+'.js','utf8')).join('\n')+`
 const bad=[],ids=new Set(TOPICS.map(t=>t.id)),stems=new Set();
 for(const q of [...TOPICS.flatMap(t=>t.qs),...SYL.flatMap(o=>o.q)]){if(q.length<6||new Set(q.slice(1,5)).size<4||q.slice(0,6).some(x=>!x))bad.push('question: '+q[0]);if(stems.has(q[0]))bad.push('repeated question: '+q[0]);stems.add(q[0])}
 for(const o of SYL)if(!ids.has(o.t))bad.push('outcome without topic: '+o.c);
@@ -48,6 +48,9 @@ for(const e of JE)for(const s of[1,7919]){const x=jeCase(e.id,s).x,a=jeAr(e.id,x
 if(racePoints(X,c,a,b).sum!==62||racePoints(X,c).sum!==76)bad.push('competition points: '+racePoints(X,c,a,b).sum+', '+racePoints(X,c).sum);
 if(raceWeek('2027-01-09')-raceWeek('2027-01-02')!==1||raceKey(raceWeek('2027-01-09'),0)<=raceKey(raceWeek('2027-01-02'),99999)||raceWeek('2026-12-26')!==(Date.parse('2026-12-26T00:00Z')/864e5-2)/7)bad.push('competition week');
 if(raceName('  a\\u202e  b\\n ')!=='a b'||raceRank([{pts:5},{pts:5},{pts:3}]).map(x=>x.k).join()!=='1,1,3')bad.push('competition names or places');
+for(const p of PARAS){const g=EASY.gaps(p),b=g.flat().filter(x=>x.b);if(b.length<2||g.some((x,i)=>x.map(y=>y.b||y).join('')!==p.m[i])||new Set(b.map(x=>x.b.toLowerCase())).size!==b.length)bad.push('writing steps: '+p.id+' '+b.length)}
+if([2,3].some(l=>PARAS.filter(p=>EASY.fit(p,l)).length<30))bad.push('few cases for the writing levels: '+[2,3].map(l=>PARAS.filter(p=>EASY.fit(p,l)).length));
+if(EASY.up({lv:0,ok:1},true).lv!==1||EASY.up({lv:2,ok:1},false).ok!==0)bad.push('writing levels');
 if([0,99,100,5499,5500,99999].map(t=>rankOf(t).no).join()!=='1,1,2,7,8,8'||rankOf(100).next.left!==200||bestRun({'2026-12-31':{n:1},'2027-01-01':{n:1},'2027-01-03':{n:1}})!==2)bad.push('levels or study run');
 const w=awardsOf({done:{},quiz:{},essays:{},cards:{},days:{},set:{}},{areas:AREAS,les:TOPICS,qs:[],lv:levelOf,full:[],paras:[],mocks:[]});if(new Set(w.map(x=>x.id)).size!==w.length||w.some(x=>x.have!==0||!(x.all>0)))bad.push('awards at the start')}
 console.log(bad.length?bad.join('\\n'):'All content checks passed: '+stems.size+' questions, '+PRACTICE.length+' written questions, '+MOCKS.length+' mock exams, '+TERMS.length+' terms, '+PHRASES.length+' phrases, '+JE.length+' journal entries, '+PARAS.length+' paragraphs, '+CASES.length+' cases, '+DRILLS.length+' problems, '+MIX.length+' pairs.');process.exitCode=bad.length?1:0`);

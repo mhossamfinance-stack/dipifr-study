@@ -31,6 +31,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `para.js`, `para2-4.js`: short written cases. `cases.js`, `cases2.js`: case-style multiple choice (append only, at the end of `cases2.js`). `drill.js`: problems with new numbers each time
 - `begin.js`, `begin2.js`: first-read walkthroughs. `mixup.js`: easily confused pairs. `road.js`: stages to 100%
 - `tr.js`: Arabic terms and translation. `cat.js`: IFRS 18 categories
+- `easy.js`: learning to write in four small steps at `#easy`, made from the short written cases
 - `million.js`: the game at `#play-million` and its questions (append only). A standard opens once it is taught
 - `ar.js`: Arabic translation of every question, the short cases, the rules and the journal entries. Add one for each new question: `check.js` fails when it is missing
 - `levels.js`: difficulty of every multiple-choice question, one digit per question. `check.js` fails when a new question has none

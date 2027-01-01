@@ -31,6 +31,7 @@ await run(p,'million tower','play-million',async()=>{await p.click('[data-a=star
 await run(p,'tower game','play-tower',async()=>{await p.click('.opt')});
 await run(p,'words','words',async()=>{await p.click('#w2');await look(p);await p.click('#wk')});
 await run(p,'rules','rules',async()=>{await p.click('#r2');await p.fill('#ri','It is recognised in profit or loss');await p.click('#rf .go')});
+for(const l of[0,1,2,3])await run(p,'writing level '+(l+1),'easy',async()=>{if(await p.$('#ezq'))await p.click('#ezq');await p.click(`[data-ez="${l}"]`);await look(p);if(l===0)for(let i=0;i<3;i++)for(const j of[0,1,2])if(await p.$(`[data-zk="${i}-${i}"]:not(:disabled)`))await p.click(`[data-zk="${i}-${i}"]`);if(l===1)for(let n=0;n<40&&await p.$('[data-zc]');n++)for(const b of await p.$$('[data-zc]:not(:disabled)')){await b.click();break}if(l>1){await p.fill('#ezt','It is recognised as an expense in profit or loss.');await p.click('#ezk');await p.click('#ezh, #ezx');if(await p.$('#ezm'))await p.click('#ezm')}});
 await run(p,'journal entry','journal',async()=>{await p.click('#j2')});
 await run(p,'consolidation case','group',async()=>{await p.click('[data-lv="1"]')});
 await run(p,'mock exam','prep',async()=>{await p.click('[data-start]');await p.waitForSelector('body.exam')});
