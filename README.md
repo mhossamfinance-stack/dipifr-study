@@ -32,6 +32,7 @@ Until `standalone/config.js` is filled in, the site works without accounts and k
 - `begin.js`, `begin2.js`: first-read walkthroughs. `mixup.js`: easily confused pairs. `road.js`: stages to 100%
 - `tr.js`: Arabic terms and translation. `cat.js`: IFRS 18 categories
 - `easy.js`: learning to write in four small steps at `#easy`, made from the short written cases
+- Sentence bank at `#bank`: model sentences the learner got stuck on, trained with the rules (`BK` in `index.html`). `redoAt` in `coach.js` says when a weak paragraph comes back
 - `million.js`: the game at `#play-million` and its questions (append only). A standard opens once it is taught
 - `ar.js`: Arabic translation of every question, the short cases, the rules and the journal entries. Add one for each new question: `check.js` fails when it is missing
 - `levels.js`: difficulty of every multiple-choice question, one digit per question. `check.js` fails when a new question has none

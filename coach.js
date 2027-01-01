@@ -13,6 +13,8 @@ const q={};for(const k of[1,2,3,4]){const l=ev[k],w=l.reduce((a,x)=>a+x[1],0),ra
 const v=25*l.reduce((a,x)=>a+x[0]*x[1],0)/w,g=Math.min(7,Math.max(2,6/Math.sqrt(w)));q[k]={n:l.length,ok:true,v,lo:Math.max(0,v-g),hi:Math.min(25,v+g)}}
 const all=[1,2,3,4].every(k=>q[k].ok),sum=f=>[1,2,3,4].reduce((a,k)=>a+(q[k][f]||0),0),v=sum('v'),g=.7*(sum('hi')-sum('lo'))/2;
 return{q,all,v,lo:Math.max(0,v-g),hi:Math.min(100,v+g)}}
+// When a short paragraph comes back, as a time, or 0: 3 days after a mark below 3, then once more 7 days after the first good mark. e.h keeps the earlier marks
+const redoAt=e=>{if(!e)return 0;const h=Array.isArray(e.h)?e.h:[],t=e.t||0;if(e.score==null)return h.length?t||1:0;return Number(e.score)<3?t+3*864e5:h.length&&Number(h.at(-1))<3?t+7*864e5:0};
 // 0 to 1: written marks matter most, then multiple-choice answers, then the lesson
 function strength(S,t,qs){const l=qs.filter(q=>q.t.id===t),mc=l.length?l.filter(q=>S.quiz[q.id]?.ok).length/l.length:0,w=PRACTICE.filter(p=>p.t.includes(t)&&S.essays[p.id]?.score!=null),read=S.done[t]?.v?.1:0;
 if(!w.length)return read+.5*mc;const m=w.reduce((a,p)=>a+marksOf(p),0);return .1*(read?1:0)+.35*mc+.55*w.reduce((a,p)=>a+Number(S.essays[p.id].score),0)/m}
@@ -34,9 +36,10 @@ const has=(...k)=>out.some(x=>k.includes(x.k)),easy=D.k==='z';
 if(!has('u')){const l=[...R.due,...(easy?[]:fresh_(rank.filter(t=>known.includes(t))))];list('u',l,R.due.length>3?4:3,1.5)}
 if(!easy&&D.k!=='l'&&D.k!=='w'){list('h',[...H.due,...H.fresh.filter(x=>in_(x.t)).map(x=>x.id)],3,1.3);list('k',K.due,3,.7)}
 if(read[0]&&left>=15)add({k:'r',o:read[0],m:15});
+const back=PARAS.filter(p=>{const d=redoAt(S.essays[p.id]);return d&&d<=now}).sort((a,b)=>redoAt(S.essays[a.id])-redoAt(S.essays[b.id]))[0];if(!easy&&!has('p','a')&&D.k!=='l'&&back&&left>=10)add({k:'a',o:back.id,m:10});
 const lastW=Math.max(0,...PRACTICE.filter(p=>S.essays[p.id]?.score!=null).map(p=>S.essays[p.id].t||0));
-if(!easy&&!has('p','a')&&D.k!=='l'&&now-lastW>1.5*DAYMS){const l=PRACTICE.filter(p=>{const e=S.essays[p.id],m=Math.round(marksOf(p)*1.95);return m<=left&&m<=c.min*.85&&p.t.every(t=>known.includes(t))&&!(e?.score!=null&&(e.score/marksOf(p)>=.8||now-e.t<14*DAYMS))}).map(p=>[p,p.t.reduce((a,t)=>a+need(S,t,qs),0)/p.t.length-(S.essays[p.id]?.score!=null?.3:0)]).sort((a,b)=>b[1]-a[1]);if(l[0])add({k:'p',o:l[0][0].id,m:Math.round(marksOf(l[0][0])*1.95)})}
-if(!easy&&!has('p','a')&&left>=10){const v=p=>S.essays[p.id]?.score!=null?Number(S.essays[p.id].score):-1,a=PARAS.filter(p=>known.includes(p.t[0])&&v(p)<3&&!(v(p)>=0&&now-S.essays[p.id].t<3*DAYMS)).sort((a,b)=>v(a)-v(b))[0];if(a)add({k:'a',o:a.id,m:10})}
+if(!easy&&!has('p')&&D.k!=='l'&&now-lastW>1.5*DAYMS){const l=PRACTICE.filter(p=>{const e=S.essays[p.id],m=Math.round(marksOf(p)*1.95);return m<=left&&m<=c.min*.85&&p.t.every(t=>known.includes(t))&&!(e?.score!=null&&(e.score/marksOf(p)>=.8||now-e.t<14*DAYMS))}).map(p=>[p,p.t.reduce((a,t)=>a+need(S,t,qs),0)/p.t.length-(S.essays[p.id]?.score!=null?.3:0)]).sort((a,b)=>b[1]-a[1]);if(l[0])add({k:'p',o:l[0][0].id,m:Math.round(marksOf(l[0][0])*1.95)})}
+if(!easy&&!has('p','a')&&left>=10){const v=p=>S.essays[p.id]?.score!=null?Number(S.essays[p.id].score):-1,a=PARAS.filter(p=>known.includes(p.t[0])&&v(p)<0).sort((a,b)=>v(a)-v(b))[0];if(a)add({k:'a',o:a.id,m:10})}
 if(!easy&&!has('n')&&left>=16){const n=x=>S.set['calc-'+x.id]?.v,a=DRILLS.filter(x=>known.includes(x.t)&&!(n(x)?.ok&&now-S.set['calc-'+x.id].t<14*DAYMS)).sort((a,b)=>(n(a)?.n||0)-(n(b)?.n||0))[0];if(a)add({k:'n',o:a.id,m:5})}
 list('c',c.due,20,.4);list('q',qs.filter(q=>S.quiz[q.id]&&!S.quiz[q.id].ok).map(q=>q.id),8,1.2);list('v',c.words,12,.4);
 const lv=['grp-1','grp-2','grp-3','grp-pl1','grp-pl2','grp-pl3'],lastG=Math.max(0,...lv.map(k=>S.set[k]?.t||0));if(!easy&&c.started.includes('ifrs10')&&left>=20&&now-lastG>4*DAYMS)add({k:'g',m:20});
